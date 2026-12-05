@@ -47,7 +47,7 @@ def queue_report(issues: list[dict], now: dt.datetime, exclude_id: str | None = 
 
 
 def handle(issue: dict) -> str:
-    now = dt.datetime.now(dt.timezone.utc)
+    now = dt.datetime.now(dt.UTC)
     issues = pc.list_issues()
     runs = pc.cli("run", "list", "-C", os.environ["PAPERCLIP_COMPANY_ID"])
     runs = runs if isinstance(runs, list) else runs.get("items", [])

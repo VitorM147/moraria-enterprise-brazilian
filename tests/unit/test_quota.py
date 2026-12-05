@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from avs import quota  # noqa: E402
 
-NOW = dt.datetime(2026, 12, 5, 15, 0, tzinfo=dt.timezone.utc)
+NOW = dt.datetime(2026, 12, 5, 15, 0, tzinfo=dt.UTC)
 
 
 class Classificar(unittest.TestCase):
@@ -22,7 +22,7 @@ class Classificar(unittest.TestCase):
     def test_claude_limite_com_epoch(self):
         v = quota.classify("claude", 1, "Claude AI usage limit reached|1764954000")
         self.assertEqual(v.kind, "quota")
-        self.assertEqual(v.reset_at, dt.datetime.fromtimestamp(1764954000, dt.timezone.utc))
+        self.assertEqual(v.reset_at, dt.datetime.fromtimestamp(1764954000, dt.UTC))
 
     def test_claude_limite_com_horario(self):
         v = quota.classify("claude", 1, "You've hit your limit · resets 11pm", now=NOW)
@@ -31,7 +31,8 @@ class Classificar(unittest.TestCase):
         self.assertGreater(v.reset_at, NOW)
 
     def test_codex(self):
-        self.assertEqual(quota.classify("codex", 1, "ERROR: You've hit your usage limit. Try again later.").kind, "quota")
+        msg = "ERROR: You've hit your usage limit. Try again later."
+        self.assertEqual(quota.classify("codex", 1, msg).kind, "quota")
         self.assertEqual(quota.classify("codex", 1, '{"code":"usage_limit_reached"}').kind, "quota")
 
     def test_padrao_de_outro_provedor_nao_vale(self):

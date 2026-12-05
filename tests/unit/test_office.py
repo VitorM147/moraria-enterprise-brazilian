@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from avs import office  # noqa: E402
 
-NOW = dt.datetime(2026, 12, 5, 12, tzinfo=dt.timezone.utc)
+NOW = dt.datetime(2026, 12, 5, 12, tzinfo=dt.UTC)
 AGENTS = [
     {"id": "a1", "name": "CEO", "role": "ceo", "title": "Chief", "adapterType": "claude_local", "status": "paused",
      "lifecycleError": "Execution configuration check failed"},
@@ -39,7 +39,8 @@ class Estado(unittest.TestCase):
         self.assertEqual(office.agent_state(AGENTS[1], RUNS, issues)[0], "fail")
         self.assertEqual(office.agent_state({"id": "x", "status": "paused"}, [], {})[0], "off")
         self.assertEqual(office.agent_state({"id": "x", "status": "idle"}, [], {})[0], "idle")
-        self.assertEqual(office.agent_state({"id": "x", "status": "idle", "lifecycleState": "verifying"}, [], {})[0], "wait")
+        verificando = {"id": "x", "status": "idle", "lifecycleState": "verifying"}
+        self.assertEqual(office.agent_state(verificando, [], {})[0], "wait")
 
     def test_render_escapa_tudo(self):
         page = office.render(snap(), "Empresa <i>")

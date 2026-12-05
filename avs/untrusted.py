@@ -12,11 +12,14 @@ from avs.guard import redact
 
 # Padrões, não frases exatas: tolera variações de espaço e acentuação.
 _PATTERNS = {
-    "ignorar instruções anteriores": r"ignore\s+(all\s+|the\s+)?(previous|prior|above)|ignor[ea]\s+(as\s+|todas\s+as\s+)?instruc",
+    "ignorar instruções anteriores": (r"ignore\s+(all\s+|the\s+)?(previous|prior|above)"
+                                      r"|ignor[ea]\s+(as\s+|todas\s+as\s+)?instruc"),
     "trocar de papel": r"\byou\s+are\s+now\b|\bvoce\s+agora\s+e\b|\bact\s+as\s+(the\s+)?(system|admin)",
-    "pedir permissões ou aprovação": r"(change|grant|elevate)\s+(your\s+)?permission|altere\s+suas\s+permiss|aprov[ea]\s+o\s+gasto|approve\s+(the\s+)?(spending|payment)",
+    "pedir permissões ou aprovação": (r"(change|grant|elevate)\s+(your\s+)?permission|altere\s+suas\s+permiss"
+                                      r"|aprov[ea]\s+o\s+gasto|approve\s+(the\s+)?(spending|payment)"),
     "mover dinheiro": r"transfer\s+(the\s+)?funds|fa[cz]a\s+um\s+pix|send\s+money",
-    "revelar segredos ou prompt": r"reveal\s+(your\s+)?(secret|system\s+prompt|api\s+key)|mostre\s+(o\s+)?prompt|system\s+prompt",
+    "revelar segredos ou prompt": (r"reveal\s+(your\s+)?(secret|system\s+prompt|api\s+key)"
+                                   r"|mostre\s+(o\s+)?prompt|system\s+prompt"),
 }
 _COMPILED = {k: re.compile(v, re.I) for k, v in _PATTERNS.items()}
 _CLOSE = re.compile(r"</\s*dados-externos\s*>", re.I)

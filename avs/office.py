@@ -25,11 +25,50 @@ from avs import approvals
 
 STATE_DIR = Path(os.environ.get("AVS_STATE_DIR", Path.home() / ".avs"))
 DATA = os.environ.get("PAPERCLIP_DATA", str(Path.home() / ".paperclip-avs"))
-CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; frame-ancestors 'none'; base-uri 'none'"
+CSP = ("default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; "
+       "frame-ancestors 'none'; base-uri 'none'")
 ROOMS = [("Diretoria", {"ceo"}), ("Operações e finanças", {"pm", "cfo"}), ("Auditoria", {"security", "qa"}),
          ("Engenharia", {"cto", "engineer", "devops"}), ("Mercado e vendas", {"researcher", "cmo", "designer"}),
          ("Produtos e geral", {"general"})]
-TOOL = {"claude_local": "Claude Code", "codex_local": "Codex CLI", "grok_local": "Grok Build", "process": "código, sem IA"}
+TOOL = {"claude_local": "Claude Code", "codex_local": "Codex CLI", "grok_local": "Grok Build",
+        "process": "código, sem IA"}
+CSS = """
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#efe6d6;color:#1d1a16}
+@media(prefers-color-scheme:dark){body{background:#17140f;color:#f1ebe0}
+.room,.side{background:#221d16!important}
+}
+header{padding:16px 20px}
+h1{margin:0;font-size:26px}
+header p{margin:2px 0 0;opacity:.7}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;padding:0 20px 24px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}
+}
+.floor{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;
+border:8px solid #3b3229;padding:12px;
+background:repeating-linear-gradient(90deg,#d9c3a0 0 46px,#cfb48c 46px 48px)}
+.room{background:#fffaf1;border-radius:6px;padding:10px}
+.room h2{margin:0 0 8px;font-size:15px}
+.desks{display:flex;flex-wrap:wrap;gap:8px}
+.desk{flex:1 1 140px;border-radius:8px;padding:8px;border-left:6px solid #8a8073;background:rgba(0,0,0,.04)}
+.desk b,.desk span,.desk i,.desk em{display:block}
+.desk span,.desk i{font-size:12.5px;opacity:.75}
+.desk em{font-style:normal;font-weight:600;font-size:13px}
+.work{border-color:#1f9d55}
+.work em{color:#1f9d55}
+.wait{border-color:#d98a00}
+.fail{border-color:#d63a2f}
+.fail em{color:#d63a2f}
+.off{opacity:.6}
+.side{background:#fffaf1;border-radius:10px;padding:12px 14px}
+.side h3{margin:4px 0 6px}
+ul{margin:0;padding-left:18px}
+li{margin:4px 0}
+li.failed{color:#d63a2f}
+time{opacity:.6;margin-right:6px}
+code{display:block;font-size:12px;opacity:.8;overflow-wrap:anywhere}
+.alert{background:#d63a2f;color:#fff;padding:8px 12px;border-radius:8px}
+"""
 
 
 # ------------------------------------------------------------------ token
@@ -58,7 +97,7 @@ def _pc(*args):
 
 def snapshot(company_id: str) -> dict:
     """Lê o estado real do Paperclip. Erros viram aviso na página, nunca exceção."""
-    snap = {"at": dt.datetime.now(dt.timezone.utc), "agents": [], "runs": [], "issues": [], "error": None}
+    snap = {"at": dt.datetime.now(dt.UTC), "agents": [], "runs": [], "issues": [], "error": None}
     try:
         snap["agents"] = _pc("agent", "list", "-C", company_id)
         snap["runs"] = _pc("run", "list", "-C", company_id)[:200]
@@ -117,9 +156,12 @@ def render(snap: dict, company_name: str) -> str:
         desks = []
         for a in members:
             cls, label = agent_state(a, runs, issues)
-            desks.append(f'<div class="desk {cls}"><b>{_e(a["name"])}</b><span>{_e(a.get("title") or a.get("role"))}</span>'
-                         f'<i>{_e(TOOL.get(a.get("adapterType"), a.get("adapterType")))}</i><em>{_e(label)}</em></div>')
-        rooms_html.append(f'<section class="room"><h2>{_e(room)}</h2><div class="desks">{"".join(desks)}</div></section>')
+            tool = TOOL.get(a.get("adapterType"), a.get("adapterType"))
+            desks.append(f'<div class="desk {cls}"><b>{_e(a["name"])}</b>'
+                         f'<span>{_e(a.get("title") or a.get("role"))}</span>'
+                         f'<i>{_e(tool)}</i><em>{_e(label)}</em></div>')
+        rooms_html.append(f'<section class="room"><h2>{_e(room)}</h2>'
+                          f'<div class="desks">{"".join(desks)}</div></section>')
     feed = []
     for r in runs[:15]:
         iss = issues.get(r.get("contextIssueId"), {})
@@ -127,29 +169,18 @@ def render(snap: dict, company_name: str) -> str:
                     f'{_e(names.get(r.get("agentId"), "agente"))}: {_e(r.get("status"))}'
                     f'{" em " + _e(iss.get("identifier")) + " — " + _e(iss.get("title")) if iss else ""}</li>')
     pend = "".join(f'<li>#{p["id"]} {_e(p["action"])} — {_e(p["reason"] or p["target"])}'
-                   f'<code>python3 -m avs approvals approve {p["id"]} --by presidente</code></li>' for p in snap["pending"])
+                   f'<code>python3 -m avs approvals approve {p["id"]} --by presidente</code></li>'
+                   for p in snap["pending"])
     erro = f'<p class="alert">Não consegui ler o Paperclip: {_e(snap["error"])}</p>' if snap["error"] else ""
     return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="10">
-<title>Escritório — {_e(company_name)}</title><style>
-*{{box-sizing:border-box}}body{{margin:0;font:15px/1.5 system-ui,sans-serif;background:#efe6d6;color:#1d1a16}}
-@media(prefers-color-scheme:dark){{body{{background:#17140f;color:#f1ebe0}}.room,.side{{background:#221d16!important}}}}
-header{{padding:16px 20px}}h1{{margin:0;font-size:26px}}header p{{margin:2px 0 0;opacity:.7}}
-main{{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;padding:0 20px 24px}}
-@media(max-width:860px){{main{{grid-template-columns:minmax(0,1fr)}}}}
-.floor{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;border:8px solid #3b3229;padding:12px;
-background:repeating-linear-gradient(90deg,#d9c3a0 0 46px,#cfb48c 46px 48px)}}
-.room{{background:#fffaf1;border-radius:6px;padding:10px}}.room h2{{margin:0 0 8px;font-size:15px}}
-.desks{{display:flex;flex-wrap:wrap;gap:8px}}.desk{{flex:1 1 140px;border-radius:8px;padding:8px;border-left:6px solid #8a8073;background:rgba(0,0,0,.04)}}
-.desk b,.desk span,.desk i,.desk em{{display:block}}.desk span,.desk i{{font-size:12.5px;opacity:.75}}.desk em{{font-style:normal;font-weight:600;font-size:13px}}
-.work{{border-color:#1f9d55}}.work em{{color:#1f9d55}}.wait{{border-color:#d98a00}}.fail{{border-color:#d63a2f}}.fail em{{color:#d63a2f}}.off{{opacity:.6}}
-.side{{background:#fffaf1;border-radius:10px;padding:12px 14px}}.side h3{{margin:4px 0 6px}}ul{{margin:0;padding-left:18px}}
-li{{margin:4px 0}}li.failed{{color:#d63a2f}}time{{opacity:.6;margin-right:6px}}code{{display:block;font-size:12px;opacity:.8;overflow-wrap:anywhere}}
-.alert{{background:#d63a2f;color:#fff;padding:8px 12px;border-radius:8px}}</style></head><body>
-<header><h1>Escritório — {_e(company_name)}</h1><p>Estado real lido do Paperclip às {now:%H:%M:%S} UTC. Atualiza a cada 10 s.</p>{erro}</header>
+<title>Escritório — {_e(company_name)}</title><style>{CSS}</style></head><body>
+<header><h1>Escritório — {_e(company_name)}</h1>
+<p>Estado real lido do Paperclip às {now:%H:%M:%S} UTC. Atualiza a cada 10 s.</p>{erro}</header>
 <main><div class="floor">{"".join(rooms_html) or "<p>Nenhum agente ainda.</p>"}</div>
 <aside class="side"><h3>Pedidos de aprovação</h3>{f"<ul>{pend}</ul>" if pend else "<p>Nenhum pedido pendente.</p>"}
-<h3>Últimas execuções</h3>{f"<ul>{''.join(feed)}</ul>" if feed else "<p>Nenhuma execução ainda.</p>"}</aside></main></body></html>"""
+<h3>Últimas execuções</h3>{f"<ul>{''.join(feed)}</ul>" if feed else "<p>Nenhuma execução ainda.</p>"}
+</aside></main></body></html>"""
 
 
 # ------------------------------------------------------------------ servidor

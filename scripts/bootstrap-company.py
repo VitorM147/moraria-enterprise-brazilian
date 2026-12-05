@@ -23,6 +23,7 @@ import sys
 REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 from avs import approvals  # noqa: E402
+
 DATA = os.environ.get("PAPERCLIP_DATA", str(pathlib.Path.home() / ".paperclip-avs"))
 HOME = os.environ.get("COMPANY_HOME", str(REPO))
 NAME = os.environ.get("COMPANY_NAME", "Autonomous Venture Studio")
@@ -148,8 +149,9 @@ def main() -> int:
             elif not s.get("pausedOnCreate") and a.get("status") == "paused":
                 if pc("agent", "resume", a["id"], check=False) is None:
                     print(f"  aviso: {payload['name']} segue pausado (rode o teste de configuração no painel)")
-            print(f"agente {payload['name']:<34} {payload['adapterType']:<13} "
-                  f"{'pausado' if s.get('pausedOnCreate') else 'ativo'}{'  (novo)' if payload['name'] in created else ''}")
+            estado = "pausado" if s.get("pausedOnCreate") else "ativo"
+            novo = "  (novo)" if payload["name"] in created else ""
+            print(f"agente {payload['name']:<34} {payload['adapterType']:<13} {estado}{novo}")
     finally:
         set_hiring_lock(cid, True)  # a trava volta mesmo se algo falhar no meio
         if created:  # auditoria registrada inclusive quando a execução quebra no meio

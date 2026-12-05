@@ -65,7 +65,8 @@ class Comparar(unittest.TestCase):
         ex = ROOT / "company/data"
         self.assertEqual(rc.main([str(ex / "exemplo-vendas.csv"), str(ex / "exemplo-extrato.csv"), "--id-col", "pedido",
                                   "--valor-col", "total", "--formato", "json"]), 0)
-        self.assertEqual(rc.main([str(ex / "exemplo-vendas.csv"), str(ex / "exemplo-extrato.csv")]), 2)  # colunas erradas
+        sem_colunas = [str(ex / "exemplo-vendas.csv"), str(ex / "exemplo-extrato.csv")]
+        self.assertEqual(rc.main(sem_colunas), 2)  # colunas padrão id/valor não existem nesses arquivos
 
 
 if __name__ == "__main__":

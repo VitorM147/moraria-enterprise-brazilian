@@ -7,7 +7,8 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-POLICY_FILE = Path(os.environ.get("AVS_POLICY_FILE", Path(__file__).resolve().parent.parent / "governance" / "policy.toml"))
+_DEFAULT_POLICY = Path(__file__).resolve().parent.parent / "governance" / "policy.toml"
+POLICY_FILE = Path(os.environ.get("AVS_POLICY_FILE", _DEFAULT_POLICY))
 CLASSES = ("green", "yellow", "red")
 
 

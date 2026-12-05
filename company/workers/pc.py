@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -107,16 +108,25 @@ def finish(issue_id: str, comment: str) -> None:
     cli("issue", "update", issue_id, "--status", "done", "--comment", comment)
 
 
+def api_base() -> str:
+    """URL da API do Paperclip, só http(s) e só na própria máquina (nunca file:// nem host externo)."""
+    base = os.environ["PAPERCLIP_API_URL"].rstrip("/")
+    parsed = urllib.parse.urlparse(base)
+    if parsed.scheme not in ("http", "https") or parsed.hostname not in ("127.0.0.1", "localhost", "::1"):
+        raise PaperclipError(f"PAPERCLIP_API_URL recusada: {base!r} (esperado http://127.0.0.1:porta)")
+    return base
+
+
 def api_patch(path: str, payload: dict) -> dict:
     """PATCH direto na API, para campos que a CLI não expõe. Mesmas credenciais do run, por cabeçalho."""
-    req = urllib.request.Request(
-        os.environ["PAPERCLIP_API_URL"].rstrip("/") + path, method="PATCH",
+    req = urllib.request.Request(  # noqa: S310 - esquema e host validados em api_base()
+        api_base() + path, method="PATCH",
         data=json.dumps(payload).encode(),
         headers={"content-type": "application/json",
                  "authorization": "Bearer " + os.environ["PAPERCLIP_API_KEY"],
                  "x-paperclip-run-id": os.environ.get("PAPERCLIP_RUN_ID", "")})
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
+        with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310 - validado em api_base()
             return json.loads(r.read() or b"{}")
     except urllib.error.HTTPError as e:
         raise PaperclipError(f"PATCH {path}: {e.code} {e.read()[:300]!r}") from None
@@ -127,7 +137,8 @@ def block_payload(reason: str, agent_id: str) -> dict:
     O agente fica como dono, e a ação descrita é esperar a correção humana: ele não altera a entrada sozinho."""
     return {"status": "blocked",
             "unblockDescriptor": {"owner": {"agentId": agent_id},
-                                  "action": "Aguardar o presidente corrigir a descrição da tarefa e voltar o status para todo."},
+                                  "action": "Aguardar o presidente corrigir a descrição da tarefa "
+                                            "e voltar o status para todo."},
             "comment": f"Bloqueado pelo worker: {reason}. Corrija a descrição e volte a tarefa para 'todo'."}
 
 

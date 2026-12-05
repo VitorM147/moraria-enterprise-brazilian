@@ -136,7 +136,7 @@ class Writer(unittest.TestCase):
 
 
 class Coo(unittest.TestCase):
-    NOW = dt.datetime(2026, 12, 10, 12, tzinfo=dt.timezone.utc)
+    NOW = dt.datetime(2026, 12, 10, 12, tzinfo=dt.UTC)
 
     def issue(self, ident, status="todo", horas=1, dono=True):
         t = (self.NOW - dt.timedelta(hours=horas)).isoformat().replace("+00:00", "Z")
@@ -166,7 +166,8 @@ class Cfo(unittest.TestCase):
         return cfo.parse_ledger(io.StringIO("data,unidade,tipo,valor_brl,descricao\n" + body))
 
     def test_projecao_e_pendente_nao_sao_receita(self):
-        s = cfo.summarize(self.ledger("2026-12-01,u,recebido,19.90,x\n2026-12-01,u,taxa,2.50,x\n2026-12-01,u,pendente,19.90,x\n2026-12-01,v,projecao,500,x\n"))
+        s = cfo.summarize(self.ledger("2026-12-01,u,recebido,19.90,x\n2026-12-01,u,taxa,2.50,x\n"
+                                      "2026-12-01,u,pendente,19.90,x\n2026-12-01,v,projecao,500,x\n"))
         self.assertEqual(s["lucro"], Decimal("17.40"))
         self.assertEqual(s["vendas"], 1)
         self.assertEqual(s["unidades"]["v"]["recebido"], Decimal("0"))
@@ -204,6 +205,24 @@ class Cfo(unittest.TestCase):
         md = cfo.report_markdown(cfo.summarize(self.ledger("2026-12-01,u,recebido,10,x\n")))
         self.assertIn("**10,00**", md)
         self.assertIn("Projeção (não é receita) | 0,00", md)
+
+
+class ApiBase(unittest.TestCase):
+    def test_so_loopback_http(self):
+        orig = os.environ.get("PAPERCLIP_API_URL")
+        try:
+            for ok in ("http://127.0.0.1:3100", "http://localhost:3100/"):
+                os.environ["PAPERCLIP_API_URL"] = ok
+                self.assertTrue(pc.api_base().startswith("http"))
+            for bad in ("file:///etc/passwd", "http://evil.example:3100", "ftp://127.0.0.1"):
+                os.environ["PAPERCLIP_API_URL"] = bad
+                with self.assertRaises(pc.PaperclipError):
+                    pc.api_base()
+        finally:
+            if orig is None:
+                os.environ.pop("PAPERCLIP_API_URL", None)
+            else:
+                os.environ["PAPERCLIP_API_URL"] = orig
 
 
 class Block(unittest.TestCase):

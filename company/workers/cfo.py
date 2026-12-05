@@ -91,8 +91,8 @@ def report_markdown(s: dict) -> str:
            f"Lucro do último mês ({s['ultimo_mes'] or '—'}): R$ {brl(s['lucro_ultimo_mes'])}. "
            + ("Já é possível **propor** reinvestimento ao presidente (nunca executa sozinho)."
               if s["pode_propor_reinvestimento"] else
-              f"Proposta de reinvestimento só a partir de R$ {brl(Decimal(str(FIN['reinvestment_min_monthly_profit_brl'])))}"
-              " de lucro no mês.")]
+              "Proposta de reinvestimento só a partir de R$ "
+              f"{brl(Decimal(str(FIN['reinvestment_min_monthly_profit_brl'])))} de lucro no mês.")]
     return "\n".join(md) + "\n"
 
 

@@ -50,7 +50,8 @@ def _approvals(args) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="python -m avs", description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    ap = argparse.ArgumentParser(prog="python -m avs", description=__doc__,
+                                 formatter_class=argparse.RawTextHelpFormatter)
     sub = ap.add_subparsers(dest="group", required=True)
     sub.add_parser("doctor")
     a = sub.add_parser("approvals").add_subparsers(dest="cmd", required=True)

@@ -36,7 +36,8 @@ _QUOTA = {
     ],
 }
 _AUTH = [
-    r"\b(not logged in|please (log ?in|sign in)|invalid api key|authentication (failed|required)|token (has )?expired)\b",
+    r"\b(not logged in|please (log ?in|sign in)|invalid api key)\b",
+    r"\b(authentication (failed|required)|token (has )?expired)\b",
     r"\b401 unauthorized\b",
 ]
 _RESET_EPOCH = re.compile(r"limit reached\|(\d{10})")
@@ -71,7 +72,7 @@ def classify(provider: str, exit_code: int | None, output: str, *, now: dt.datet
 def reset_time(text: str, now: dt.datetime | None = None) -> dt.datetime | None:
     m = _RESET_EPOCH.search(text)
     if m:
-        return dt.datetime.fromtimestamp(int(m.group(1)), dt.timezone.utc)
+        return dt.datetime.fromtimestamp(int(m.group(1)), dt.UTC)
     m = _RESET_CLOCK.search(text)
     if not m or now is None:
         return None
@@ -86,7 +87,7 @@ def reset_time(text: str, now: dt.datetime | None = None) -> dt.datetime | None:
     cand = local.replace(hour=hour, minute=minute, second=0, microsecond=0)
     if cand <= local:
         cand += dt.timedelta(days=1)
-    return cand.astimezone(dt.timezone.utc)
+    return cand.astimezone(dt.UTC)
 
 
 def stalled_by_quota(runs: list[dict], issues: list[dict], now: dt.datetime,
