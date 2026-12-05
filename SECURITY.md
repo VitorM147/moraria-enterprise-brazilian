@@ -28,3 +28,14 @@
 ## Achado de governança comprovado no teste
 O Paperclip recusou (HTTP 422) que um agente movesse uma tarefa para "em revisão" sem revisor responsável.
 Ou seja, ele impede tarefas "órfãs" — o worker foi ajustado para concluir ou designar revisor explicitamente.
+
+## Adicionado na v0.3
+| Controle | Implementação |
+|---|---|
+| Trava de cobrança | `python -m avs doctor` roda no `start.sh` e recusa subir se houver `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` etc. |
+| Aprovação por hash | `avs/approvals.py`: aprovação vale só para o material exato; mudou, reaprova. Bootstrap usa isso para contratar. |
+| Executor do Paperclip | agentes criados com `--runner legacy` (CLIs oficiais). O `auto` usava `paperclip_runner` com `approve-all`. O CI falha se isso voltar. |
+| URL da API | workers só falam com `http(s)://127.0.0.1|localhost` (nada de `file://` ou host externo). |
+| Escritório | só 127.0.0.1, Host conferido, token em arquivo 600, cookie HttpOnly/SameSite=Strict, só GET, CSP sem scripts. |
+| Segredos no histórico | gitleaks no CI, histórico inteiro. |
+| Injeção de prompt | a cerca `untrusted.fence` é a defesa; a lista de padrões é só aviso e nenhuma permissão depende dela. |

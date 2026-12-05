@@ -53,6 +53,11 @@ Pay-As-You-Go e com alerta de orçamento em US$ 0,01.
                                                                    └─ Aprovações do presidente (board)
 ```
 
+### Código próprio ao lado do Paperclip (v0.3)
+O Paperclip orquestra; o pacote `avs/` garante as regras que o Paperclip não conhece: política da empresa,
+aprovações por hash, trava de cobrança, classificação de cota e o escritório ao vivo. Os workers de código
+(`company/workers`) e o produto (`products/conciliador`) usam esse pacote. Nada disso tem dependência externa.
+
 ### Regras de execução
 - **Eventos, não polling:** heartbeat por timer desligado nos agentes de IA; acordam por atribuição, comentário,
   rotina ou falha. Workers determinísticos podem ter timer porque custam zero.
