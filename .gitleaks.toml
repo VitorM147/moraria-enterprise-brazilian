@@ -7,3 +7,10 @@ id = "xai-api-key"
 description = "Chave de API da xAI (Grok)"
 regex = '''xai-[A-Za-z0-9]{40,}'''
 keywords = ["xai-"]
+
+# Valores falsos e conhecidos usados nos testes de remoção de segredos (tests/unit/test_avs.py).
+# Liberados um a um, pelo valor exato: qualquer outra chave continua bloqueando o CI.
+[allowlist]
+description = "Chaves falsas dos testes"
+regexTarget = "match"
+regexes = ['''^AKIAABCDEFGHIJKLMNOP$''']

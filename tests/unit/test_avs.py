@@ -12,6 +12,7 @@ from avs import approvals, guard, untrusted  # noqa: E402
 
 # Chave falsa montada em partes, para o detector de chaves do repositório continuar estrito.
 FAKE_KEY = "sk-" + "ant-" + "abcdefghijklmnopqrstuv"
+FAKE_AWS = "AKIA" + "ABCDEFGHIJKLMNOP"
 
 
 class Aprovacoes(unittest.TestCase):
@@ -120,7 +121,7 @@ class TravaDeCobranca(unittest.TestCase):
 
     def test_remove_segredos(self):
         txt = ("chave " + FAKE_KEY + " e ghp_" + "a" * 36 + " e Bearer abcdefghijklmnopqrstuvwxyz123 "
-               "e AKIAABCDEFGHIJKLMNOP")
+               "e " + FAKE_AWS)
         out = guard.redact(txt)
         self.assertNotIn("abcdefghijklmnopqrstuv", out)
         self.assertNotIn("ghp_", out)
