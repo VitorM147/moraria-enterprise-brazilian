@@ -153,6 +153,13 @@ class Coo(unittest.TestCase):
         self.assertEqual(s["Sem responsável"], 1)
         self.assertNotIn("EU", md)
 
+    def test_secao_de_cota(self):
+        parada = {"issue": {"identifier": "X-9"}, "provider": "codex", "ready": False,
+                  "reset_at": self.NOW + dt.timedelta(hours=2), "agentId": "a"}
+        md, s = coo.queue_report([], self.NOW, stalled=[parada])
+        self.assertEqual(s["paradas_por_cota"], 1)
+        self.assertIn("X-9 (codex): volta após 10/12 14:00 UTC", md)
+
 
 class Cfo(unittest.TestCase):
     def ledger(self, body):
