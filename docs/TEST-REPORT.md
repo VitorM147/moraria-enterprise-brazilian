@@ -30,3 +30,25 @@ Postgres embutido, usuário sem privilégios. **Não** é o seu PC. Nenhuma CLI 
 - Workflow `radar.yml` no GitHub (a API do HN não era acessível deste ambiente).
 - Fluxo semiautomático do Grok Bot.
 - Tailscale/acesso pelo celular.
+
+## Rodada 2 — correções da revisão independente do commit `bfe723e` (04/12/2026)
+
+A revisão deu 6,1/10 e apontou: CI pulado em repositório privado, caminho de arquivo sem validação,
+ausência de testes unitários, contradição de governança no bootstrap e histórico de um commit só.
+
+| Teste | Resultado | Evidência |
+|---|---|---|
+| 25 testes unitários (`tests/unit`) | ✅ | caminho com `../`, absoluto e link recusados; notas fora de 0-10 recusadas; Decimal no financeiro; temporário apagado mesmo com erro |
+| Tarefa pedindo `csv: ../../../etc/passwd` | ✅ | bloqueada com o motivo no comentário, sem documento gerado |
+| Bootstrap sem `--autorizacao` com agentes a criar | ✅ | recusa com código 2 |
+| Bootstrap com falha simulada no meio | ✅ | trava religada (`true`) e auditoria "Contratação autorizada: 7 agente(s)" registrada |
+| Bootstrap repetido sem nada a criar | ✅ | não pede autorização e não toca na trava |
+| Integração completa numa instância nova | ✅ | 6 de 6 |
+
+Achados novos durante a correção, todos corrigidos:
+- o Paperclip recusa `blocked` sem `unblockDescriptor`, e o agente só pode nomear a si mesmo;
+- o executor atual do Paperclip recusa `maxTurns` no adaptador do Grok (o bootstrap quebrava no Pesquisador);
+- o `stop.sh` antigo podia matar o próprio shell que o chamou e não verificava se o servidor parou,
+  então o teste de persistência anterior podia passar sem reinício real.
+
+O CI (`ci.yml`) agora roda em repositório privado e executa os testes unitários e a integração completa.

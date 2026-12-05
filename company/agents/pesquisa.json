@@ -11,8 +11,7 @@
     "adapterConfig": {
       "cwd": "${COMPANY_HOME}/workspaces/pesquisa",
       "timeoutSec": 900,
-      "instructionsFilePath": "${COMPANY_HOME}/company/prompts/pesquisa.md",
-      "maxTurns": 30
+      "instructionsFilePath": "${COMPANY_HOME}/company/prompts/pesquisa.md"
     },
     "runtimeConfig": {
       "heartbeat": {

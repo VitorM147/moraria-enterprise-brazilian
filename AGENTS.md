@@ -34,7 +34,8 @@ Ativos: CEO, COO, CTO, Engenheiro de Software, Pesquisador, Comercial, Marketing
 - `canCreateAgents: false`, `canCreateSkills: false` — contratar e criar skills exige você.
 - `heartbeat.enabled: false` — acordam só por evento (atribuição, comentário, rotina).
 - `maxConcurrentRuns: 1`.
-- Empresa com `requireBoardApprovalForNewAgents: true` (definido pelo bootstrap).
+- Empresa com `requireBoardApprovalForNewAgents: true`. O bootstrap só cria agente com `--autorizacao <decisão>`,
+  religa a trava ao terminar (mesmo em erro) e registra a tarefa "Contratação autorizada".
 
 ## Rotina do CEO (seção 16.13)
 Uma rotina semanal (segunda, 09:00) cria a issue "Ciclo executivo" para o CEO, que precisa: ler os relatórios do

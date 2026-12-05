@@ -1,37 +1,72 @@
-"""Analista financeiro (determinístico): lê o livro-caixa e separa dinheiro recebido,
-pendente e projeção (seção 16.11). Nunca soma projeção como receita."""
-import csv, os, sys, tempfile
-from collections import defaultdict
-from pc import cli, inbox
+"""Analista financeiro (determinístico): separa dinheiro recebido, pendente e projeção (seção 16.11).
+Nunca soma pendente ou projeção como receita. Lê LEDGER_CSV (padrão: company/data/ledger.csv)."""
+from __future__ import annotations
 
-LEDGER = os.environ.get("LEDGER_CSV", os.path.join(os.path.dirname(__file__), "..", "data", "ledger.csv"))
-items = inbox()
-if not items:
-    print("Sem trabalho: ocioso."); sys.exit(0)
-tot = defaultdict(float); por_unidade = defaultdict(lambda: defaultdict(float)); vendas = 0
-for r in csv.DictReader(open(LEDGER, encoding="utf-8")):
-    v = float(r["valor_brl"]); tipo = r["tipo"]  # recebido | pendente | projecao | custo | taxa | reembolso
-    tot[tipo] += v; por_unidade[r["unidade"]][tipo] += v
-    vendas += tipo == "recebido"
-lucro = tot["recebido"] - tot["custo"] - tot["taxa"] - tot["reembolso"]
-md = ["# Relatório financeiro", "", "| Indicador | R$ |", "|---|---|",
-      f"| Dinheiro recebido | {tot['recebido']:.2f} |", f"| Taxas | {tot['taxa']:.2f} |",
-      f"| Custos | {tot['custo']:.2f} |", f"| Reembolsos | {tot['reembolso']:.2f} |",
-      f"| **Lucro líquido realizado** | **{lucro:.2f}** |",
-      f"| Pendente (não é receita) | {tot['pendente']:.2f} |", f"| Projeção (não é receita) | {tot['projecao']:.2f} |",
-      "", f"Vendas registradas: {vendas}", "", "## Por unidade", "| Unidade | Recebido | Lucro |", "|---|---|---|"]
-for u, t in sorted(por_unidade.items()):
-    md.append(f"| {u} | {t['recebido']:.2f} | {t['recebido']-t['custo']-t['taxa']-t['reembolso']:.2f} |")
-for issue in items:
-    iid = issue["id"]
-    cli("issue", "checkout", iid, "--agent-id", os.environ["PAPERCLIP_AGENT_ID"],
-        "--expected-statuses", "todo,backlog,in_progress")
-    f = tempfile.NamedTemporaryFile("w", suffix=".md", delete=False); f.write("\n".join(md)); f.close()
-    try:
-        rev = cli("issue", "document:get", iid, "financeiro").get("latestRevisionId")
-        extra = ["--base-revision-id", rev] if rev else []
-    except RuntimeError:
-        extra = []
-    cli("issue", "document:put", iid, "financeiro", "--title", "Relatório financeiro", "--body-file", f.name, *extra)
-    cli("issue", "update", iid, "--status", "done", "--comment", f"Lucro realizado: R$ {lucro:.2f} (pendente e projeção fora da conta).")
-    print("OK financeiro", issue.get("identifier"))
+import csv
+import os
+import sys
+from collections import defaultdict
+from decimal import Decimal, InvalidOperation
+
+import pc
+
+TIPOS = ("recebido", "pendente", "projecao", "custo", "taxa", "reembolso")
+
+
+def parse_ledger(lines) -> list[dict]:
+    rows = []
+    for n, r in enumerate(csv.DictReader(lines), start=2):
+        tipo = (r.get("tipo") or "").strip()
+        if tipo not in TIPOS:
+            raise pc.TaskInputError(f"livro-caixa linha {n}: tipo inválido {tipo!r} (use {', '.join(TIPOS)})")
+        raw = (r.get("valor_brl") or "").strip().replace(",", ".")
+        try:
+            valor = Decimal(raw)
+        except InvalidOperation:
+            raise pc.TaskInputError(f"livro-caixa linha {n}: valor inválido {raw!r}") from None
+        if valor < 0:
+            raise pc.TaskInputError(f"livro-caixa linha {n}: use valores positivos; o tipo define o sinal")
+        rows.append({"unidade": (r.get("unidade") or "sem-unidade").strip(), "tipo": tipo, "valor": valor})
+    return rows
+
+
+def summarize(rows: list[dict]) -> dict:
+    tot = defaultdict(Decimal)
+    por = defaultdict(lambda: defaultdict(Decimal))
+    for r in rows:
+        tot[r["tipo"]] += r["valor"]
+        por[r["unidade"]][r["tipo"]] += r["valor"]
+    lucro = lambda t: t["recebido"] - t["custo"] - t["taxa"] - t["reembolso"]  # noqa: E731
+    return {"totais": dict(tot), "lucro": lucro(tot), "vendas": sum(r["tipo"] == "recebido" for r in rows),
+            "unidades": {u: {"recebido": t["recebido"], "lucro": lucro(t)} for u, t in sorted(por.items())}}
+
+
+def brl(v: Decimal) -> str:
+    return f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def report_markdown(s: dict) -> str:
+    t = defaultdict(Decimal, s["totais"])
+    md = ["# Relatório financeiro", "", "| Indicador | R$ |", "|---|---|",
+          f"| Dinheiro recebido | {brl(t['recebido'])} |", f"| Taxas | {brl(t['taxa'])} |",
+          f"| Custos | {brl(t['custo'])} |", f"| Reembolsos | {brl(t['reembolso'])} |",
+          f"| **Lucro líquido realizado** | **{brl(s['lucro'])}** |",
+          f"| Pendente (não é receita) | {brl(t['pendente'])} |",
+          f"| Projeção (não é receita) | {brl(t['projecao'])} |", "",
+          f"Vendas registradas: {s['vendas']}", "", "## Por unidade",
+          "| Unidade | Recebido | Lucro |", "|---|---|---|"]
+    md += [f"| {u} | {brl(v['recebido'])} | {brl(v['lucro'])} |" for u, v in s["unidades"].items()]
+    return "\n".join(md) + "\n"
+
+
+def handle(issue: dict) -> str:
+    ledger = pc.safe_data_path(os.environ.get("LEDGER_FILE", "ledger.csv"))
+    with open(ledger, encoding="utf-8", newline="") as f:
+        s = summarize(parse_ledger(f))
+    pc.put_document(issue["id"], "financeiro", "Relatório financeiro", report_markdown(s))
+    pc.finish(issue["id"], f"Lucro realizado: R$ {brl(s['lucro'])} (pendente e projeção fora da conta).")
+    return f"OK financeiro {issue.get('identifier')}"
+
+
+if __name__ == "__main__":
+    sys.exit(pc.run(handle))

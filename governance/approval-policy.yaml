@@ -35,5 +35,10 @@ vermelho: # sempre aprovação explícita do presidente, caso a caso
 
 regras:
   mudanca_relevante_apos_aprovacao: nova_aprovacao
+  # Única forma de contratar sem passar pela fila de aprovação do Paperclip:
+  # scripts/bootstrap-company.py --autorizacao <referência da decisão do presidente>.
+  # Sem a flag o script recusa; com ela, desliga a trava só durante a criação, religa em
+  # seguida (mesmo em erro) e registra a tarefa "Contratação autorizada" como auditoria.
+  contratacao_pelo_bootstrap: exige_flag_autorizacao
   aprovacao_vincula: [tarefa, unidade_de_negocio, materiais, agente_responsavel]
   proibido_sempre: [spam, depoimentos_falsos, copia_de_produto_protegido, informacao_enganosa, contornar_limites_de_provedor]

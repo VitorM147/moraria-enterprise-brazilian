@@ -18,7 +18,7 @@
 | Claude "extra usage"/usage credits ligados → uso além da cota cobrado a preço de API | Manter **desligado** em Settings → Usage. Conferir mensalmente. |
 | Compra de créditos ChatGPT/Codex ao bater limite | Nunca comprar; agente pausa e retoma no reset. |
 | Chave de API (Anthropic/OpenAI/xAI/OpenRouter) colocada no `.env` | `.env.example` não tem campos de API key; `scripts/check-no-paid-keys.sh` falha se encontrar uma. |
-| GitHub Actions em repositório **privado** | Workflows só no repo **público** `radar`; produtos privados sem Actions agendadas. |
+| GitHub Actions em repositório **privado** | O CI (`ci.yml`) roda no privado e consome a cota grátis de minutos; só em PR e push para `main`, cancelando execuções antigas. **Não cadastre forma de pagamento no GitHub**: sem ela, esgotada a cota os jobs param em vez de cobrar. O radar agendado (`radar.yml`) continua só em repo público. |
 | Oracle: upgrade para Pay-As-You-Go ou recurso acima da cota | Não fazer upgrade; alerta de orçamento; só formas Always Free. |
 | Paperclip "cloud/sandbox agents" (e2b, Modal, Daytona…) | Não habilitar; adaptadores só locais. |
 | Ferramentas de terceiros com trial que vira assinatura | Proibido pela política (categoria vermelha). |
