@@ -1,0 +1,28 @@
+{
+  "slug": "pesquisa",
+  "reportsTo": "ceo",
+  "phase": 1,
+  "pausedOnCreate": false,
+  "payload": {
+    "name": "Pesquisador de Mercado",
+    "role": "researcher",
+    "title": "Pesquisador de mercado",
+    "adapterType": "grok_local",
+    "adapterConfig": {
+      "cwd": "${COMPANY_HOME}/workspaces/pesquisa",
+      "timeoutSec": 900,
+      "instructionsFilePath": "${COMPANY_HOME}/company/prompts/pesquisa.md",
+      "maxTurns": 30
+    },
+    "runtimeConfig": {
+      "heartbeat": {
+        "enabled": false,
+        "maxConcurrentRuns": 1
+      }
+    },
+    "permissions": {
+      "canCreateAgents": false,
+      "canCreateSkills": false
+    }
+  }
+}

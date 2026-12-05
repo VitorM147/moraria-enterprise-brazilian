@@ -1,0 +1,28 @@
+{
+  "slug": "comercial",
+  "reportsTo": "ceo",
+  "phase": 2,
+  "pausedOnCreate": false,
+  "payload": {
+    "name": "Especialista Comercial",
+    "role": "general",
+    "title": "Especialista comercial",
+    "adapterType": "claude_local",
+    "adapterConfig": {
+      "cwd": "${COMPANY_HOME}/workspaces/comercial",
+      "timeoutSec": 900,
+      "instructionsFilePath": "${COMPANY_HOME}/company/prompts/comercial.md",
+      "maxTurnsPerRun": 30
+    },
+    "runtimeConfig": {
+      "heartbeat": {
+        "enabled": false,
+        "maxConcurrentRuns": 1
+      }
+    },
+    "permissions": {
+      "canCreateAgents": false,
+      "canCreateSkills": false
+    }
+  }
+}

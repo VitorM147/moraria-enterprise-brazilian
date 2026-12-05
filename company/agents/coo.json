@@ -1,0 +1,30 @@
+{
+  "slug": "coo",
+  "reportsTo": "ceo",
+  "phase": 1,
+  "pausedOnCreate": false,
+  "payload": {
+    "name": "COO",
+    "role": "pm",
+    "title": "Chief Operating Officer (determinístico)",
+    "adapterType": "process",
+    "adapterConfig": {
+      "command": "python3",
+      "args": [
+        "coo.py"
+      ],
+      "cwd": "${COMPANY_HOME}/company/workers",
+      "timeoutSec": 120
+    },
+    "runtimeConfig": {
+      "heartbeat": {
+        "enabled": false,
+        "maxConcurrentRuns": 1
+      }
+    },
+    "permissions": {
+      "canCreateAgents": false,
+      "canCreateSkills": false
+    }
+  }
+}

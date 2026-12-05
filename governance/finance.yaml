@@ -1,0 +1,13 @@
+# Regras financeiras (seções 16.3, 16.11, 18.8). Alterável somente pelo presidente.
+orcamento_adicional_brl: 0
+reinvestimento:
+  liberado_para_proposta_quando_lucro_mensal_comprovado_brl: 2000
+  execucao_automatica: false
+livro_caixa: company/data/ledger.csv   # tipos: recebido | pendente | projecao | custo | taxa | reembolso
+regras:
+  - so_conta_como_receita: recebido
+  - nunca_somar_como_receita: [pendente, projecao, proposta, lead, carrinho]
+  - toda_venda_registra_taxa_da_plataforma: true
+  - impostos: "estimar e registrar como custo; confirmar regime (MEI/PF) com contador — fora do escopo dos agentes"
+plataformas_permitidas: "somente sem mensalidade, cobrando taxa por venda"
+marcos: [primeira_venda, 100, 500, 1000, "3000/mes", "10000/mes"]

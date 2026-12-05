@@ -1,0 +1,20 @@
+# Roda 24/7 de graça SOMENTE se o repositório for PÚBLICO (runners padrão). Sem segredos.
+name: radar-diario
+on:
+  schedule: [{cron: "17 10 * * *"}]   # 07:17 em São Paulo
+  workflow_dispatch: {}
+permissions: {contents: write}
+concurrency: {group: radar, cancel-in-progress: false}
+jobs:
+  radar:
+    if: ${{ !github.event.repository.private }}   # trava de custo: não roda em repo privado
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python radar/hn_buying_intent.py
+      - run: |
+          git config user.name "radar-bot"; git config user.email "radar-bot@users.noreply.github.com"
+          git add radar/out && git commit -m "radar: $(date -u +%F)" && git push || echo "sem novidades"

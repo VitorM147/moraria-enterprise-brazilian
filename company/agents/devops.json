@@ -1,0 +1,27 @@
+{
+  "slug": "devops",
+  "reportsTo": "cto",
+  "phase": 3,
+  "pausedOnCreate": true,
+  "payload": {
+    "name": "Engenheiro DevOps",
+    "role": "devops",
+    "title": "Engenheiro DevOps",
+    "adapterType": "codex_local",
+    "adapterConfig": {
+      "cwd": "${COMPANY_HOME}/workspaces/devops",
+      "timeoutSec": 900,
+      "instructionsFilePath": "${COMPANY_HOME}/company/prompts/devops.md"
+    },
+    "runtimeConfig": {
+      "heartbeat": {
+        "enabled": false,
+        "maxConcurrentRuns": 1
+      }
+    },
+    "permissions": {
+      "canCreateAgents": false,
+      "canCreateSkills": false
+    }
+  }
+}

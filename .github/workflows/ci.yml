@@ -1,0 +1,14 @@
+name: ci
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  checks:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/check-no-paid-keys.sh
+      - run: python3 -m py_compile company/workers/*.py radar/*.py scripts/bootstrap-company.py
+      - run: bash -n scripts/*.sh tests/integration/*.sh
+      - run: for f in company/agents/*.json; do python3 -m json.tool "$f" >/dev/null; done

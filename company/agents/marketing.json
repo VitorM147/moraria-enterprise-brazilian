@@ -1,0 +1,28 @@
+{
+  "slug": "marketing",
+  "reportsTo": "ceo",
+  "phase": 2,
+  "pausedOnCreate": false,
+  "payload": {
+    "name": "Especialista em Marketing",
+    "role": "cmo",
+    "title": "Especialista em marketing",
+    "adapterType": "claude_local",
+    "adapterConfig": {
+      "cwd": "${COMPANY_HOME}/workspaces/marketing",
+      "timeoutSec": 900,
+      "instructionsFilePath": "${COMPANY_HOME}/company/prompts/marketing.md",
+      "maxTurnsPerRun": 30
+    },
+    "runtimeConfig": {
+      "heartbeat": {
+        "enabled": false,
+        "maxConcurrentRuns": 1
+      }
+    },
+    "permissions": {
+      "canCreateAgents": false,
+      "canCreateSkills": false
+    }
+  }
+}

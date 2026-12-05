@@ -1,0 +1,28 @@
+{
+  "slug": "cto",
+  "reportsTo": "ceo",
+  "phase": 2,
+  "pausedOnCreate": false,
+  "payload": {
+    "name": "CTO",
+    "role": "cto",
+    "title": "Chief Technology Officer",
+    "adapterType": "claude_local",
+    "adapterConfig": {
+      "cwd": "${COMPANY_HOME}/workspaces/cto",
+      "timeoutSec": 900,
+      "instructionsFilePath": "${COMPANY_HOME}/company/prompts/cto.md",
+      "maxTurnsPerRun": 30
+    },
+    "runtimeConfig": {
+      "heartbeat": {
+        "enabled": false,
+        "maxConcurrentRuns": 1
+      }
+    },
+    "permissions": {
+      "canCreateAgents": false,
+      "canCreateSkills": false
+    }
+  }
+}

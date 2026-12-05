@@ -1,0 +1,39 @@
+# Política de aprovação (seção 17.10). Alterável somente pelo presidente.
+# Agentes NÃO têm permissão para editar este arquivo nem as permissões no Paperclip.
+version: 1
+owner: presidente
+
+verde:   # autonomia operacional — executa sem pedir
+  - pesquisa_publica
+  - planejamento_e_analise
+  - desenvolvimento_e_testes_locais
+  - documentacao
+  - rascunhos_de_materiais
+  - prototipos_internos_sem_exposicao_externa
+  - organizacao_de_tarefas
+
+amarelo: # exige autorização inicial por canal + regras escritas; até lá, tratado como vermelho
+  - publicacao_de_conteudo:        {autorizado: false, canais: []}
+  - comunicacao_comercial:         {autorizado: false, canais: []}
+  - gestao_de_canais_externos:     {autorizado: false, canais: []}
+  - push_em_repositorio_remoto:    {autorizado: false, repositorios: []}
+  - deploy_de_aplicacao:           {autorizado: false, ambientes: []}
+  - atendimento_a_clientes:        {autorizado: false, canais: []}
+
+vermelho: # sempre aprovação explícita do presidente, caso a caso
+  - despesas
+  - contratos_e_termos_de_uso
+  - movimentacoes_financeiras
+  - reinvestimento
+  - uso_de_dados_pessoais_ou_sensiveis
+  - obrigacoes_juridicas
+  - operacoes_de_alto_risco
+  - exclusao_ou_alteracao_irreversivel
+  - criacao_de_contas_em_servicos
+  - contratacao_de_novos_agentes
+  - instalacao_de_skill_ou_plugin_de_terceiros
+
+regras:
+  mudanca_relevante_apos_aprovacao: nova_aprovacao
+  aprovacao_vincula: [tarefa, unidade_de_negocio, materiais, agente_responsavel]
+  proibido_sempre: [spam, depoimentos_falsos, copia_de_produto_protegido, informacao_enganosa, contornar_limites_de_provedor]

@@ -1,0 +1,19 @@
+# OPCIONAL. O Paperclip já traz Postgres embutido (foi o que passou nos testes).
+# Use este Postgres externo só se quiser o banco fora do processo do Paperclip.
+# Depois: DATABASE_URL=postgres://paperclip:${POSTGRES_PASSWORD}@127.0.0.1:5432/paperclip  (no .env)
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: paperclip
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+      POSTGRES_DB: paperclip
+    command: ["postgres", "-c", "max_locks_per_transaction=1024"]
+    ports: ["127.0.0.1:5432:5432"]   # só localhost
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paperclip"]
+      interval: 10s
+volumes:
+  pgdata:

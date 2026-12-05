@@ -1,0 +1,28 @@
+{
+  "slug": "ceo",
+  "reportsTo": null,
+  "phase": 1,
+  "pausedOnCreate": false,
+  "payload": {
+    "name": "CEO",
+    "role": "ceo",
+    "title": "Chief Executive Officer",
+    "adapterType": "claude_local",
+    "adapterConfig": {
+      "cwd": "${COMPANY_HOME}/workspaces/ceo",
+      "timeoutSec": 900,
+      "instructionsFilePath": "${COMPANY_HOME}/company/prompts/ceo.md",
+      "maxTurnsPerRun": 30
+    },
+    "runtimeConfig": {
+      "heartbeat": {
+        "enabled": false,
+        "maxConcurrentRuns": 1
+      }
+    },
+    "permissions": {
+      "canCreateAgents": false,
+      "canCreateSkills": false
+    }
+  }
+}

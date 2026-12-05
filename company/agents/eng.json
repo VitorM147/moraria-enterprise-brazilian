@@ -1,0 +1,27 @@
+{
+  "slug": "eng",
+  "reportsTo": "cto",
+  "phase": 1,
+  "pausedOnCreate": false,
+  "payload": {
+    "name": "Engenheiro de Software",
+    "role": "engineer",
+    "title": "Engenheiro de software",
+    "adapterType": "codex_local",
+    "adapterConfig": {
+      "cwd": "${COMPANY_HOME}/workspaces/eng",
+      "timeoutSec": 900,
+      "instructionsFilePath": "${COMPANY_HOME}/company/prompts/eng.md"
+    },
+    "runtimeConfig": {
+      "heartbeat": {
+        "enabled": false,
+        "maxConcurrentRuns": 1
+      }
+    },
+    "permissions": {
+      "canCreateAgents": false,
+      "canCreateSkills": false
+    }
+  }
+}

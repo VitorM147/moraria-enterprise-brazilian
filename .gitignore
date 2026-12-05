@@ -1,0 +1,11 @@
+.env
+.company.env
+*.key
+*.pem
+secrets/
+workspaces/
+company/data/ledger.csv
+*.sql.gz
+__pycache__/
+node_modules/
+.claude/settings.local.json
