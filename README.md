@@ -34,7 +34,7 @@ powershell -ExecutionPolicy Bypass -File scripts\inspect-windows.ps1
 # 2) Dentro do WSL2 Ubuntu
 bash scripts/install.sh          # Node 24, Paperclip fixado, telemetria desligada
 bash scripts/start.sh            # sobe em 127.0.0.1:3100
-python3 scripts/bootstrap-company.py   # cria empresa, 10 agentes (fase 2 pausada) e rotinas
+python3 scripts/bootstrap-company.py --autorizacao decisao-0001   # cria empresa, 10 agentes (fase 2 pausada) e rotinas
 bash tests/integration/test_handoff.sh   # repete o teste de handoff/persistência
 ```
 Depois, faça login **você mesmo** em cada CLI (`claude`, `codex`, `grok`) — veja `RUNBOOK.md`.
