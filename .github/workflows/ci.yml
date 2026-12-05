@@ -13,16 +13,26 @@ concurrency:
   cancel-in-progress: true
 env:
   PAPERCLIP_VERSION: "2026.1202.0"
+  RUFF_VERSION: "0.16.9"
+  GITLEAKS_VERSION: "8.21.2"
 jobs:
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 0}   # gitleaks varre o histórico inteiro
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: Sem chaves de API pagas
         run: bash scripts/check-no-paid-keys.sh
+      - name: Segredos no histórico (gitleaks)
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
+            | tar -xz gitleaks
+          ./gitleaks git --config .gitleaks.toml --redact --no-banner --exit-code 1 .
+      - name: Lint (ruff fixado)
+        run: python -m pip install --quiet "ruff==${RUFF_VERSION}" && ruff check .
       - name: Sintaxe e configuração
         run: |
           python -m pip install --quiet "pyyaml==6.0.2"
