@@ -11,6 +11,8 @@ import json
 import os
 import subprocess
 import tempfile
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 DATA_DIR = Path(os.environ.get("AVS_DATA_DIR", Path(__file__).resolve().parent.parent / "data")).resolve()
@@ -100,10 +102,33 @@ def finish(issue_id: str, comment: str) -> None:
     cli("issue", "update", issue_id, "--status", "done", "--comment", comment)
 
 
+def api_patch(path: str, payload: dict) -> dict:
+    """PATCH direto na API, para campos que a CLI não expõe. Mesmas credenciais do run, por cabeçalho."""
+    req = urllib.request.Request(
+        os.environ["PAPERCLIP_API_URL"].rstrip("/") + path, method="PATCH",
+        data=json.dumps(payload).encode(),
+        headers={"content-type": "application/json",
+                 "authorization": "Bearer " + os.environ["PAPERCLIP_API_KEY"],
+                 "x-paperclip-run-id": os.environ.get("PAPERCLIP_RUN_ID", "")})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        raise PaperclipError(f"PATCH {path}: {e.code} {e.read()[:300]!r}") from None
+
+
+def block_payload(reason: str, agent_id: str) -> dict:
+    """O Paperclip só aceita 'blocked' dizendo quem desbloqueia, e um agente só pode nomear a si mesmo.
+    O agente fica como dono, e a ação descrita é esperar a correção humana: ele não altera a entrada sozinho."""
+    return {"status": "blocked",
+            "unblockDescriptor": {"owner": {"agentId": agent_id},
+                                  "action": "Aguardar o presidente corrigir a descrição da tarefa e voltar o status para todo."},
+            "comment": f"Bloqueado pelo worker: {reason}. Corrija a descrição e volte a tarefa para 'todo'."}
+
+
 def block(issue_id: str, reason: str) -> None:
     """Entrada inválida: bloqueia a tarefa com o motivo, para um humano corrigir. Não relança."""
-    cli("issue", "update", issue_id, "--status", "blocked",
-        "--comment", f"Bloqueado pelo worker: {reason}. Corrija a descrição e volte a tarefa para 'todo'.")
+    api_patch(f"/api/issues/{issue_id}", block_payload(reason, os.environ["PAPERCLIP_AGENT_ID"]))
 
 
 def run(handle) -> int:
@@ -120,8 +145,12 @@ def run(handle) -> int:
         try:
             print(handle(full))
         except TaskInputError as e:
-            block(iid, str(e))
-            print(f"BLOQUEADO {issue.get('identifier')}: {e}")
+            try:
+                block(iid, str(e))
+                print(f"BLOQUEADO {issue.get('identifier')}: {e}")
+            except PaperclipError as err:
+                failures += 1
+                print(f"ERRO ao bloquear {issue.get('identifier')} ({e}): {err}")
         except PaperclipError as e:
             failures += 1
             print(f"ERRO {issue.get('identifier')}: {e}")

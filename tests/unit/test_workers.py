@@ -172,6 +172,14 @@ class Cfo(unittest.TestCase):
         self.assertIn("Projeção (não é receita) | 0,00", md)
 
 
+class Block(unittest.TestCase):
+    def test_payload_tem_dono_do_desbloqueio(self):
+        p = pc.block_payload("arquivo fora da pasta", "ag-1")
+        self.assertEqual(p["status"], "blocked")
+        self.assertEqual(p["unblockDescriptor"]["owner"], {"agentId": "ag-1"})
+        self.assertIn("arquivo fora da pasta", p["comment"])
+
+
 class PutDocumentLimpa(unittest.TestCase):
     def test_arquivo_temporario_removido_mesmo_com_erro(self):
         criados = []
