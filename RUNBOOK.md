@@ -7,7 +7,9 @@
    ```bash
    git clone <seu-repo> ~/avs && cd ~/avs && cp .env.example .env
    bash scripts/install.sh && bash scripts/start.sh
-   python3 scripts/bootstrap-company.py --autorizacao decisao-0001
+   python3 scripts/bootstrap-company.py          # mostra PEDIDO=<N>
+   python3 -m avs approvals approve <N> --by presidente
+   python3 scripts/bootstrap-company.py --autorizacao <N>
    bash tests/integration/test_handoff.sh      # deve terminar em "TODOS OS TESTES PASSARAM"
    ```
 3. **Login das IAs — você faz, eu nunca vejo as credenciais:**

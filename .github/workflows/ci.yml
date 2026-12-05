@@ -59,13 +59,20 @@ jobs:
           bash scripts/stop.sh
           bash scripts/start.sh
 
-          echo "::group::Governança: sem autorização o bootstrap precisa recusar"
-          set +e; python scripts/bootstrap-company.py; code=$?; set -e
-          test "$code" = 2
+          export AVS_STATE_DIR="$RUNNER_TEMP/avs"
+          python -m avs doctor
+
+          echo "::group::Governança: sem aprovação o bootstrap recusa e registra o pedido"
+          set +e; out=$(python scripts/bootstrap-company.py); code=$?; set -e
+          echo "$out"; test "$code" = 2
+          pedido=$(echo "$out" | sed -n 's/^PEDIDO=//p'); test -n "$pedido"
+          set +e; python scripts/bootstrap-company.py --autorizacao "$pedido"; code=$?; set -e
+          test "$code" = 2   # pedido ainda não aprovado
+          python -m avs approvals approve "$pedido" --by ci
           echo "::endgroup::"
 
-          echo "::group::Bootstrap autorizado e idempotente"
-          python scripts/bootstrap-company.py --autorizacao ci-${{ github.run_id }}
+          echo "::group::Bootstrap aprovado e idempotente"
+          python scripts/bootstrap-company.py --autorizacao "$pedido"
           python scripts/bootstrap-company.py
           . ./.company.env
           paperclipai company get "$COMPANY_ID" -d "$PAPERCLIP_DATA" --json \
