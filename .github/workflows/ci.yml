@@ -37,7 +37,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      PAPERCLIP_DATA: ${{ runner.temp }}/paperclip
       PAPERCLIP_TELEMETRY_DISABLED: "1"
       DO_NOT_TRACK: "1"
     steps:
@@ -52,6 +51,7 @@ jobs:
         # Tudo num passo: o servidor roda em segundo plano e precisa continuar vivo entre os comandos.
         run: |
           set -euo pipefail
+          export PAPERCLIP_DATA="$RUNNER_TEMP/paperclip"
           setsid nohup paperclipai onboard --yes --no-install-service -d "$PAPERCLIP_DATA" > "$RUNNER_TEMP/onboard.log" 2>&1 &
           for i in $(seq 1 90); do curl -fs http://127.0.0.1:3100/api/health >/dev/null && break; sleep 2; done
           curl -fs http://127.0.0.1:3100/api/health >/dev/null
