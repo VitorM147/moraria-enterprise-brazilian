@@ -135,9 +135,14 @@ def main() -> int:
             payload = build_payload(s, ids)
             a = existing.get(payload["name"])
             if not a:
-                a = pc("agent", "create", "-C", cid, "--payload-json", json.dumps(payload))
+                # --runner legacy: mantém claude_local/codex_local/grok_local chamando as CLIs oficiais.
+                # O padrão "auto" troca por paperclip_runner (ACP via Agent SDK, approve-all, modelo mais caro).
+                a = pc("agent", "create", "-C", cid, "--runner", "legacy", "--payload-json", json.dumps(payload))
                 created.append(payload["name"])
             ids[s["slug"]] = a["id"]
+            if a.get("adapterType") != payload["adapterType"]:
+                print(f"  ALERTA: {payload['name']} está com o adaptador '{a.get('adapterType')}', "
+                      f"mas a configuração pede '{payload['adapterType']}'. Recrie o agente ou ajuste no painel.")
             if s.get("pausedOnCreate") and a.get("status") != "paused":
                 pc("agent", "pause", a["id"])
             elif not s.get("pausedOnCreate") and a.get("status") == "paused":
