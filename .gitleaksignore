@@ -1,0 +1,4 @@
+# Ocorrência exata de uma chave AWS FALSA ("AKIA" + "ABCDEFGHIJKLMNOP") usada no teste de remoção
+# de segredos, escrita por inteiro no commit e99a88c e já montada em partes nos commits seguintes.
+# Formato: commit:arquivo:regra:linha. Qualquer outro achado continua falhando o CI.
+e99a88cfa4c34a35e7858098ccfab0425b108695:tests/unit/test_avs.py:aws-access-token:123
