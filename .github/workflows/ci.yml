@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}   # gitleaks varre o histórico inteiro
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: {python-version: "3.12"}
       - name: Sem chaves de API pagas
         run: bash scripts/check-no-paid-keys.sh
@@ -54,7 +54,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: "24"}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: {python-version: "3.12"}
       - name: Instalar Paperclip (versão fixada)
         run: npm install -g "paperclipai@${PAPERCLIP_VERSION}" && paperclipai --version
