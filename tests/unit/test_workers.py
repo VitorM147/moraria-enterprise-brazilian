@@ -86,6 +86,16 @@ class Analyst(unittest.TestCase):
     def test_aceita_virgula_decimal(self):
         self.assertEqual(analyst.validate_row(row(demanda="7,5"), 2)["demanda"], 7.5)
 
+    def test_sinais_de_encerramento(self):
+        r = analyst.validate_row(row(pagamento=1, risco=9), 2)
+        flags = analyst.kill_flags(r, analyst.score(r))
+        self.assertIn("pouca disposição a pagar", flags)
+        self.assertIn("risco alto", flags)
+        self.assertEqual(analyst.kill_flags(analyst.validate_row(row(), 2), 5.0), [])
+        md = analyst.ranking_markdown([(3.0, "X")], "a.csv", {"X": ["risco alto"]})
+        self.assertIn("Sinais de encerramento", md)
+        self.assertEqual(writer.parse_ranking(md), [(1, "X", 3.0)])
+
     def test_csv_sem_coluna_ou_vazio(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "a.csv"
@@ -149,25 +159,42 @@ class Cfo(unittest.TestCase):
         return cfo.parse_ledger(io.StringIO("data,unidade,tipo,valor_brl,descricao\n" + body))
 
     def test_projecao_e_pendente_nao_sao_receita(self):
-        s = cfo.summarize(self.ledger("1,u,recebido,19.90,x\n1,u,taxa,2.50,x\n1,u,pendente,19.90,x\n1,v,projecao,500,x\n"))
+        s = cfo.summarize(self.ledger("2026-12-01,u,recebido,19.90,x\n2026-12-01,u,taxa,2.50,x\n2026-12-01,u,pendente,19.90,x\n2026-12-01,v,projecao,500,x\n"))
         self.assertEqual(s["lucro"], Decimal("17.40"))
         self.assertEqual(s["vendas"], 1)
         self.assertEqual(s["unidades"]["v"]["recebido"], Decimal("0"))
 
     def test_sem_erro_de_ponto_flutuante(self):
-        s = cfo.summarize(self.ledger("1,u,recebido,0.10,x\n1,u,recebido,0.20,x\n"))
+        s = cfo.summarize(self.ledger("2026-12-01,u,recebido,0.10,x\n2026-12-01,u,recebido,0.20,x\n"))
         self.assertEqual(s["lucro"], Decimal("0.30"))
 
     def test_rejeita_tipo_valor_e_negativo(self):
-        for linha in ("1,u,venda,10,x\n", "1,u,recebido,dez,x\n", "1,u,custo,-5,x\n"):
+        for linha in ("2026-12-01,u,venda,10,x\n", "2026-12-01,u,recebido,dez,x\n", "2026-12-01,u,custo,-5,x\n"):
             with self.assertRaises(pc.TaskInputError):
                 self.ledger(linha)
+
+    def test_marcos_e_reinvestimento(self):
+        s = cfo.summarize(self.ledger("2026-11-03,u,recebido,150,x\n2026-12-02,u,recebido,2100,x\n"
+                                      "2026-12-02,u,taxa,50,x\n"))
+        marcos = dict(s["marcos"])
+        self.assertTrue(marcos["Primeira venda recebida"])
+        self.assertTrue(marcos["R$ 1.000 recebidos (acumulado)"])
+        self.assertFalse(marcos["R$ 3.000 recebidos num mês"])
+        self.assertEqual(s["ultimo_mes"], "2026-12")
+        self.assertEqual(s["lucro_ultimo_mes"], Decimal("2050"))
+        self.assertTrue(s["pode_propor_reinvestimento"])
+        self.assertIn("propor", cfo.report_markdown(s))
+
+    def test_sem_vendas_nenhum_marco(self):
+        s = cfo.summarize(self.ledger("2026-12-01,u,projecao,9000,x\n"))
+        self.assertFalse(any(ok for _, ok in s["marcos"]))
+        self.assertFalse(s["pode_propor_reinvestimento"])
 
     def test_formato_brl(self):
         self.assertEqual(cfo.brl(Decimal("1234567.5")), "1.234.567,50")
 
     def test_relatorio_tem_linhas_principais(self):
-        md = cfo.report_markdown(cfo.summarize(self.ledger("1,u,recebido,10,x\n")))
+        md = cfo.report_markdown(cfo.summarize(self.ledger("2026-12-01,u,recebido,10,x\n")))
         self.assertIn("**10,00**", md)
         self.assertIn("Projeção (não é receita) | 0,00", md)
 

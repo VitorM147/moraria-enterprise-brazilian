@@ -15,7 +15,7 @@
 | Menor privilégio | Cada agente tem `cwd` próprio (`~/company/workspaces/<agente>`), `filesystemScope` restrito e `networkScope` só onde necessário (`company/agents/*.json`). |
 | Isolamento entre projetos | Um projeto Paperclip + um repositório/worktree por unidade de negócio; segredos escopados por empresa. |
 | Credenciais | Logins das CLIs ficam no seu usuário do WSL, nunca no repositório. `.env` no `.gitignore`. Nenhuma API key paga. |
-| Aprovação humana | `governance/approval-policy.yaml` (verde/amarelo/vermelho). Ações de conexão externas em **Ask first** no gateway do Paperclip. |
+| Aprovação humana | `governance/policy.toml` (verde/amarelo/vermelho), lido por `avs/policy.py` e validado no CI. Ações de conexão externas em **Ask first** no gateway do Paperclip. |
 | Irreversíveis | Publicar, enviar mensagem comercial, deploy em produção, excluir, gastar, contratar: **sempre vermelho** até você mudar por escrito. |
 | Loops | `maxTurnsPerRun`, `request-depth` máx. 3, no máx. 2 subtarefas por tarefa, retentativa limitada do Paperclip, orçamento por agente com hard stop. |
 | Injeção de prompt | Prompts de sistema tratam conteúdo externo como **dados**; Auditor revisa toda saída que vá para fora; agentes de pesquisa não têm permissão de escrita externa. |

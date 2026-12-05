@@ -42,7 +42,7 @@ Legenda de confiança: **V** = verificado nesta pesquisa (fonte oficial ou teste
 | Leonxlnx/taste-skill | `952435f` (27/11/2026) | MIT | `install.sh` cria **symlinks** que se atualizam com `git pull` | Usar só copiando a skill no commit fixado (nunca o instalador) |
 | affaan-m/ECC | `4adeee6` (19/11/2026) | MIT | 47 scripts/hooks, inclusive hooks para Codex/Hermes e persistência de memória | **Não instalar inteiro.** Escolher peças específicas após revisão linha a linha |
 
-Nenhuma skill foi instalada. Instalação de skill é categoria vermelha (`governance/approval-policy.yaml`).
+Nenhuma skill foi instalada. Instalação de skill é categoria vermelha (`governance/policy.toml`).
 
 ## Fontes principais
 - Paperclip README (raw.githubusercontent.com/paperclipai/paperclip/HEAD/README.md) e teste prático

@@ -22,7 +22,7 @@
 | Oracle: upgrade para Pay-As-You-Go ou recurso acima da cota | Não fazer upgrade; alerta de orçamento; só formas Always Free. |
 | Paperclip "cloud/sandbox agents" (e2b, Modal, Daytona…) | Não habilitar; adaptadores só locais. |
 | Ferramentas de terceiros com trial que vira assinatura | Proibido pela política (categoria vermelha). |
-| Plataformas de venda | Só as que cobram taxa **por venda**; taxa entra no cálculo de margem (ver `governance/finance.yaml`). |
+| Plataformas de venda | Só as que cobram taxa **por venda**; taxa entra no cálculo de margem (ver `governance/policy.toml`). |
 
 ## Orçamento computacional (não financeiro)
 O Paperclip registra tokens por agente/provedor. Como o custo em R$ é zero, o "orçamento" é a cota:

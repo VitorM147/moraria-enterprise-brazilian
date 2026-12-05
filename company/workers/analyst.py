@@ -7,13 +7,11 @@ import os
 import sys
 
 import pc
+from avs import policy
 
-# Peso de cada critério. Negativo = quanto maior a nota, pior (entra como 10 - nota).
-PESOS = {
-    "demanda": 2.0, "pagamento": 2.0, "velocidade": 1.5, "custo_impl": -1.0, "margem": 1.0,
-    "distribuicao": 1.5, "automacao": 1.0, "competicao": -1.0, "dependencia_dono": -1.0,
-    "recorrencia": 1.0, "escala": 0.5, "risco": -1.5,
-}
+# Critérios, pesos e sinais de encerramento vêm de governance/policy.toml.
+CRITERIOS = policy.criteria()
+PESOS = {c.name: c for c in CRITERIOS}
 
 
 def validate_row(row: dict, line: int) -> dict:
@@ -46,18 +44,36 @@ def load_rows(path) -> list[dict]:
 
 
 def score(row: dict) -> float:
-    total = sum(abs(w) * (10 - row[k] if w < 0 else row[k]) for k, w in PESOS.items())
-    return round(total / sum(abs(w) for w in PESOS.values()), 2)
+    total = sum(c.weight * (10 - row[c.name] if c.invert else row[c.name]) for c in CRITERIOS)
+    return round(total / sum(c.weight for c in CRITERIOS), 2)
+
+
+def kill_flags(row: dict, nota: float, ks: dict | None = None) -> list[str]:
+    """Sinais de encerramento da política: recomendam, não decidem."""
+    ks = ks or policy.kill_signals()
+    flags = []
+    if nota < ks["score_below"]:
+        flags.append(f"nota abaixo de {ks['score_below']:g}")
+    if row["pagamento"] <= ks["pagamento_at_or_below"]:
+        flags.append("pouca disposição a pagar")
+    if row["risco"] >= ks["risco_at_or_above"]:
+        flags.append("risco alto")
+    return flags
 
 
 def rank(rows: list[dict]) -> list[tuple[float, str]]:
     return sorted(((score(r), r["oportunidade"]) for r in rows), key=lambda t: (-t[0], t[1]))
 
 
-def ranking_markdown(ranked: list[tuple[float, str]], source: str) -> str:
+def ranking_markdown(ranked: list[tuple[float, str]], source: str, flags: dict | None = None) -> str:
+    flags = flags or {}
     md = ["# Ranking de oportunidades", "", f"Fonte: `{source}` ({len(ranked)} linhas)", "",
           "| # | Oportunidade | Nota |", "|---|---|---|"]
     md += [f"| {n} | {nome.replace('|', '/')} | {s:.2f} |" for n, (s, nome) in enumerate(ranked, 1)]
+    alertas = [(nome, f) for _, nome in ranked if (f := flags.get(nome))]
+    if alertas:
+        md += ["", "## Sinais de encerramento (recomendação, não decisão)"]
+        md += [f"- {nome}: {', '.join(f)}" for nome, f in alertas]
     return "\n".join(md) + "\n"
 
 
@@ -65,8 +81,10 @@ def handle(issue: dict) -> str:
     iid = issue["id"]
     ref = pc.field_from_description(issue.get("description"), "csv")
     path = pc.safe_data_path(ref)
-    ranked = rank(load_rows(path))
-    pc.put_document(iid, "ranking", "Ranking", ranking_markdown(ranked, ref), "ranking calculado")
+    rows = load_rows(path)
+    ranked = rank(rows)
+    flags = {r["oportunidade"]: kill_flags(r, score(r)) for r in rows}
+    pc.put_document(iid, "ranking", "Ranking", ranking_markdown(ranked, ref, flags), "ranking calculado")
     existing = [c for c in pc.list_issues() if c.get("parentId") == iid]
     child = existing[0] if existing else pc.cli("issue", "child:create", iid, "--payload-json", (
         '{"title":"Redigir memo executivo do ranking","status":"todo",'

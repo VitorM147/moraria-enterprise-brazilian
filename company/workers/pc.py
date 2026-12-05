@@ -10,10 +10,15 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:  # torna o pacote avs/ importável pelos workers
+    sys.path.insert(0, str(REPO_ROOT))
 
 DATA_DIR = Path(os.environ.get("AVS_DATA_DIR", Path(__file__).resolve().parent.parent / "data")).resolve()
 OPEN_STATUSES = ("todo", "backlog", "in_progress")

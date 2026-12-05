@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cria a empresa, os agentes de company/agents/*.json e as rotinas. Idempotente por nome.
 
-Governança (governance/approval-policy.yaml): contratar agente é categoria vermelha. Se faltar
+Governança (governance/policy.toml): contratar agente é categoria vermelha. Se faltar
 criar algum agente, este script exige --autorizacao com a referência da sua aprovação (ex.:
 "decisao-0001"). Só então desliga a trava do Paperclip, cria os agentes, religa a trava
 (mesmo se algo falhar no meio) e registra uma tarefa concluída "Contratação autorizada" como
@@ -105,7 +105,7 @@ def main() -> int:
     missing = [s["payload"]["name"] for s in specs if s["payload"]["name"] not in existing]
 
     if missing and not args.autorizacao:
-        print("Contratar agentes exige aprovação do presidente (governance/approval-policy.yaml).")
+        print("Contratar agentes exige aprovação do presidente (governance/policy.toml).")
         print("Faltam: " + ", ".join(missing))
         print('Rode de novo com --autorizacao "<referência da sua decisão>", ex.: --autorizacao decisao-0001')
         return 2
