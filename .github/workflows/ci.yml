@@ -25,6 +25,7 @@ jobs:
         run: bash scripts/check-no-paid-keys.sh
       - name: Sintaxe e configuração
         run: |
+          python -m pip install --quiet "pyyaml==6.0.2"
           python -m py_compile company/workers/*.py radar/*.py scripts/bootstrap-company.py tests/unit/*.py
           bash -n scripts/*.sh tests/integration/*.sh
           for f in company/agents/*.json; do python -m json.tool "$f" >/dev/null; done
