@@ -77,6 +77,11 @@ jobs:
           . ./.company.env
           paperclipai company get "$COMPANY_ID" -d "$PAPERCLIP_DATA" --json \
             | python -c "import json,sys; assert json.load(sys.stdin)['requireBoardApprovalForNewAgents'] is True"
+          # Agentes de IA precisam usar as CLIs oficiais (nunca paperclip_runner com approve-all)
+          paperclipai agent list -C "$COMPANY_ID" -d "$PAPERCLIP_DATA" --json | python -c "
+          import json,sys
+          bad=[(a['name'],a['adapterType']) for a in json.load(sys.stdin) if a['adapterType'] not in ('claude_local','codex_local','grok_local','process')]
+          assert not bad, bad"
           echo "::endgroup::"
 
           bash tests/integration/test_handoff.sh
