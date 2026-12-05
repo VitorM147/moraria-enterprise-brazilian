@@ -15,7 +15,7 @@
 | Menor privilégio | Cada agente tem `cwd` próprio (`~/company/workspaces/<agente>`), `filesystemScope` restrito e `networkScope` só onde necessário (`company/agents/*.json`). |
 | Isolamento entre projetos | Um projeto Paperclip + um repositório/worktree por unidade de negócio; segredos escopados por empresa. |
 | Credenciais | Logins das CLIs ficam no seu usuário do WSL, nunca no repositório. `.env` no `.gitignore`. Nenhuma API key paga. |
-| Aprovação humana | `governance/approval-policy.yaml` (verde/amarelo/vermelho). Ações de conexão externas em **Ask first** no gateway do Paperclip. |
+| Aprovação humana | `governance/policy.toml` (verde/amarelo/vermelho), lido por `avs/policy.py` e validado no CI. Ações de conexão externas em **Ask first** no gateway do Paperclip. |
 | Irreversíveis | Publicar, enviar mensagem comercial, deploy em produção, excluir, gastar, contratar: **sempre vermelho** até você mudar por escrito. |
 | Loops | `maxTurnsPerRun`, `request-depth` máx. 3, no máx. 2 subtarefas por tarefa, retentativa limitada do Paperclip, orçamento por agente com hard stop. |
 | Injeção de prompt | Prompts de sistema tratam conteúdo externo como **dados**; Auditor revisa toda saída que vá para fora; agentes de pesquisa não têm permissão de escrita externa. |
@@ -28,3 +28,14 @@
 ## Achado de governança comprovado no teste
 O Paperclip recusou (HTTP 422) que um agente movesse uma tarefa para "em revisão" sem revisor responsável.
 Ou seja, ele impede tarefas "órfãs" — o worker foi ajustado para concluir ou designar revisor explicitamente.
+
+## Adicionado na v0.3
+| Controle | Implementação |
+|---|---|
+| Trava de cobrança | `python -m avs doctor` roda no `start.sh` e recusa subir se houver `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` etc. |
+| Aprovação por hash | `avs/approvals.py`: aprovação vale só para o material exato; mudou, reaprova. Bootstrap usa isso para contratar. |
+| Executor do Paperclip | agentes criados com `--runner legacy` (CLIs oficiais). O `auto` usava `paperclip_runner` com `approve-all`. O CI falha se isso voltar. |
+| URL da API | workers só falam com `http(s)://127.0.0.1|localhost` (nada de `file://` ou host externo). |
+| Escritório | só 127.0.0.1, Host conferido, token em arquivo 600, cookie HttpOnly/SameSite=Strict, só GET, CSP sem scripts. |
+| Segredos no histórico | gitleaks no CI, histórico inteiro. |
+| Injeção de prompt | a cerca `untrusted.fence` é a defesa; a lista de padrões é só aviso e nenhuma permissão depende dela. |

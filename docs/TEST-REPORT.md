@@ -52,3 +52,18 @@ Achados novos durante a correção, todos corrigidos:
   então o teste de persistência anterior podia passar sem reinício real.
 
 O CI (`ci.yml`) agora roda em repositório privado e executa os testes unitários e a integração completa.
+
+## Rodada 3 — incorporação dos outros dois repositórios (05/12/2026)
+
+| Teste | Resultado | Evidência |
+|---|---|---|
+| Testes unitários | ✅ 88 | política, aprovações (incl. 4 threads concorrentes), trava de cobrança, segredos, cota, conciliador, escritório com HTTP real |
+| `ruff check .` (E, F, B, W, I, UP, S) | ✅ zero avisos | ruff 0.16.9 |
+| Integração numa instância nova | ✅ 7 de 7 | inclui o produto conciliando os CSV de exemplo e achando a divergência de R$ -9,00 |
+| Contratação de agente novo numa empresa existente | ✅ | bootstrap pediu aprovação só do Conciliador (pedido #2) e criou após aprovar |
+| Escritório contra o Paperclip real | ✅ | 401 sem token, 421 com Host falso, 303 com token; salas e estados lidos do Paperclip |
+| gitleaks | ⏳ | só no CI do GitHub (o ambiente de teste não permitiu executar o binário baixado) |
+| `scripts/windows/*.ps1` | ❌ não testado | sem PowerShell no ambiente de teste |
+
+Achado: o `--runner auto` do Paperclip criava os agentes de IA como `paperclip_runner` com `approve-all` e
+modelo mais caro, sem verificar login. Corrigido (`--runner legacy`) e protegido no CI.

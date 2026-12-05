@@ -1,0 +1,106 @@
+# Política da empresa. Fonte única, lida pelo código em avs/policy.py (tomllib, biblioteca padrão).
+# Só o presidente altera, por commit revisado. Nenhum agente tem permissão de escrita neste arquivo,
+# e o CI recusa política inválida (tests/unit/test_policy.py).
+
+version = 2
+owner = "presidente"
+
+# ---------------------------------------------------------------- aprovações (seção 17.10)
+[approvals]
+# verde: executa sem pedir
+green = [
+  "pesquisa_publica", "planejamento_e_analise", "desenvolvimento_e_testes_locais", "documentacao",
+  "rascunhos_de_materiais", "prototipos_internos_sem_exposicao_externa", "organizacao_de_tarefas",
+  "relatorio_deterministico",
+]
+# amarelo: exige aprovação até que o presidente autorize o canal em [approvals.yellow_authorized]
+yellow = [
+  "publicacao_de_conteudo", "comunicacao_comercial", "gestao_de_canais_externos",
+  "push_em_repositorio_remoto", "deploy_de_aplicacao", "atendimento_a_clientes",
+]
+# vermelho: sempre aprovação explícita, caso a caso, travada pelo hash do material
+red = [
+  "despesas", "contratos_e_termos_de_uso", "movimentacoes_financeiras", "reinvestimento",
+  "uso_de_dados_pessoais_ou_sensiveis", "obrigacoes_juridicas", "operacoes_de_alto_risco",
+  "exclusao_ou_alteracao_irreversivel", "criacao_de_contas_em_servicos", "contratacao_de_novos_agentes",
+  "instalacao_de_skill_ou_plugin_de_terceiros",
+]
+always_forbidden = [
+  "spam", "depoimentos_falsos", "copia_de_produto_protegido", "informacao_enganosa",
+  "contornar_limites_de_provedor",
+]
+
+# Canais amarelos já autorizados pelo presidente (vazio = nenhum; tudo amarelo pede aprovação).
+[approvals.yellow_authorized]
+
+# ---------------------------------------------------------------- oportunidades (seção 16.8)
+# Peso de cada critério da nota 0-10. invert = true: quanto maior a nota bruta, pior.
+[opportunity.weights]
+demanda = { weight = 2.0 }
+pagamento = { weight = 2.0 }
+velocidade = { weight = 1.5 }
+custo_impl = { weight = 1.0, invert = true }
+margem = { weight = 1.0 }
+distribuicao = { weight = 1.5 }
+automacao = { weight = 1.0 }
+competicao = { weight = 1.0, invert = true }
+dependencia_dono = { weight = 1.0, invert = true }
+recorrencia = { weight = 1.0 }
+escala = { weight = 0.5 }
+risco = { weight = 1.5, invert = true }
+
+# Sinais de encerramento: recomendam fechar, não fecham sozinhos.
+[opportunity.kill_signals]
+score_below = 4.0
+pagamento_at_or_below = 2
+risco_at_or_above = 8
+stale_days = 30
+max_concurrent_experiments = 5
+
+# ---------------------------------------------------------------- finanças (seções 16.3, 16.11, 18.8)
+[finance]
+additional_budget_brl = 0
+ledger_file = "ledger.csv"                       # dentro de company/data
+revenue_types = ["recebido"]                     # só dinheiro recebido é receita
+non_revenue_types = ["pendente", "projecao"]     # aparecem no relatório, nunca somam
+expense_types = ["custo", "taxa", "reembolso"]
+reinvestment_min_monthly_profit_brl = 2000       # só libera *propor*; nunca executa
+reinvestment_auto_execute = false
+
+[[finance.milestones]]
+key = "primeira_venda"
+label = "Primeira venda recebida"
+cumulative_brl = 0.01
+
+[[finance.milestones]]
+key = "brl_100"
+label = "R$ 100 recebidos (acumulado)"
+cumulative_brl = 100
+
+[[finance.milestones]]
+key = "brl_500"
+label = "R$ 500 recebidos (acumulado)"
+cumulative_brl = 500
+
+[[finance.milestones]]
+key = "brl_1000"
+label = "R$ 1.000 recebidos (acumulado)"
+cumulative_brl = 1000
+
+[[finance.milestones]]
+key = "brl_3000_mes"
+label = "R$ 3.000 recebidos num mês"
+monthly_brl = 3000
+
+[[finance.milestones]]
+key = "brl_10000_mes"
+label = "R$ 10.000 recebidos num mês"
+monthly_brl = 10000
+
+# ---------------------------------------------------------------- trava de cobrança
+[billing_guard]
+# Variáveis que fazem as CLIs cobrarem por API em vez de usar a assinatura.
+forbidden_env = [
+  "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "CODEX_API_KEY",
+  "XAI_API_KEY", "OPENROUTER_API_KEY", "GEMINI_API_KEY",
+]

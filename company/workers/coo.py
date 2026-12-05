@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import datetime as dt
+import os
 import sys
 
 import pc
+from avs import quota
 
 LIMITE_PARADA_H = 48
 
@@ -16,7 +18,8 @@ def _age_hours(issue: dict, now: dt.datetime) -> float:
     return (now - dt.datetime.fromisoformat(stamp.replace("Z", "+00:00"))).total_seconds() / 3600
 
 
-def queue_report(issues: list[dict], now: dt.datetime, exclude_id: str | None = None) -> tuple[str, dict]:
+def queue_report(issues: list[dict], now: dt.datetime, exclude_id: str | None = None,
+                 stalled: list[dict] | None = None) -> tuple[str, dict]:
     todas = [i for i in issues if i.get("id") != exclude_id]
     abertas = [i for i in todas if i.get("status") not in ("done", "cancelled")]
     grupos = {
@@ -32,12 +35,27 @@ def queue_report(issues: list[dict], now: dt.datetime, exclude_id: str | None = 
     for nome, g in grupos.items():
         if g:
             md += [f"## {nome}"] + [f"- {i.get('identifier')} — {i.get('title')}" for i in g] + [""]
+    stalled = stalled or []
+    stats["paradas_por_cota"] = len(stalled)
+    if stalled:
+        md += ["## Paradas por cota de assinatura"]
+        for s in stalled:
+            quando = "retomada agora" if s["ready"] else f"volta após {s['reset_at']:%d/%m %H:%M} UTC"
+            md.append(f"- {s['issue'].get('identifier')} ({s['provider']}): {quando}")
+        md.append("")
     return "\n".join(md), stats
 
 
 def handle(issue: dict) -> str:
-    now = dt.datetime.now(dt.timezone.utc)
-    md, stats = queue_report(pc.list_issues(), now, exclude_id=issue["id"])
+    now = dt.datetime.now(dt.UTC)
+    issues = pc.list_issues()
+    runs = pc.cli("run", "list", "-C", os.environ["PAPERCLIP_COMPANY_ID"])
+    runs = runs if isinstance(runs, list) else runs.get("items", [])
+    stalled = quota.stalled_by_quota(runs, issues, now)
+    for s in stalled:
+        if s["ready"] and s["agentId"]:
+            pc.cli("agent", "wake", s["agentId"])  # cota renovada: acorda para retomar a tarefa
+    md, stats = queue_report(issues, now, exclude_id=issue["id"], stalled=stalled)
     pc.put_document(issue["id"], "fila", "Relatório de fila", md)
     pc.finish(issue["id"], f"Fila: {stats['abertas']} abertas, {stats['Paradas há mais de 48 h']} paradas.")
     return f"OK fila {issue.get('identifier')}"

@@ -5,7 +5,8 @@ Orquestração: **Paperclip** (MIT, self-hosted). Força de trabalho: **Claude C
 **Codex CLI** (ChatGPT Plus), **Grok Build** (se sua assinatura Grok incluir) e **workers determinísticos**
 (código, sem LLM). Custo adicional: **R$ 0**.
 
-> Estado: **v0.2 — fase 2 ativada (decisão 0001)**; núcleo validado em ambiente Linux de teste (ver `docs/TEST-REPORT.md`).
+> Estado: **v0.3** — fase 2 ativada (decisão 0001). Junta o melhor dos três repositórios (ver `CHANGELOG.md`).
+> Validado em ambiente Linux de teste e no CI do GitHub (unitários + integração com Paperclip real). (ver `docs/TEST-REPORT.md`).
 > Ainda **não** foi instalado no seu PC e nenhum agente de IA (Claude/Codex/Grok) foi executado de verdade:
 > isso depende do seu login em cada CLI.
 
@@ -34,10 +35,24 @@ powershell -ExecutionPolicy Bypass -File scripts\inspect-windows.ps1
 # 2) Dentro do WSL2 Ubuntu
 bash scripts/install.sh          # Node 24, Paperclip fixado, telemetria desligada
 bash scripts/start.sh            # sobe em 127.0.0.1:3100
-python3 scripts/bootstrap-company.py --autorizacao decisao-0001   # cria empresa, 10 agentes (fase 2 pausada) e rotinas
+python3 -m avs doctor                   # recusa se houver chave de API que cobraria
+python3 scripts/bootstrap-company.py    # registra o pedido de contratação e mostra o número
+python3 -m avs approvals approve <N> --by presidente
+python3 scripts/bootstrap-company.py --autorizacao <N>   # cria empresa, 10 agentes e rotinas
 bash tests/integration/test_handoff.sh   # repete o teste de handoff/persistência
 ```
 Depois, faça login **você mesmo** em cada CLI (`claude`, `codex`, `grok`) — veja `RUNBOOK.md`.
+
+## O que é código próprio deste repositório (`avs/` e `products/`, só biblioteca padrão)
+| Módulo | Faz |
+|---|---|
+| `avs/policy.py` | lê e valida `governance/policy.toml` (aprovações, pesos, finanças, trava de cobrança) |
+| `avs/approvals.py` | aprovações do presidente travadas pelo SHA-256 do material, em SQLite |
+| `avs/guard.py` | recusa subir com chave de API paga no ambiente; remove segredos de textos |
+| `avs/untrusted.py` | marca conteúdo externo como dado |
+| `avs/quota.py` | separa cota esgotada de erro comum, por CLI, e calcula quando retomar |
+| `avs/office.py` | escritório local ao vivo: `python3 -m avs office` |
+| `products/conciliador` | primeiro produto: concilia vendas × extrato a partir dos CSV do cliente |
 
 ## Documentos
 - `ARCHITECTURE.md` — arquiteturas A/B/C comparadas, vencedora e contingência

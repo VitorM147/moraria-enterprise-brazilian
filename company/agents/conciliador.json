@@ -1,0 +1,30 @@
+{
+  "slug": "conciliador",
+  "reportsTo": "coo",
+  "phase": 2,
+  "pausedOnCreate": false,
+  "payload": {
+    "name": "Conciliador",
+    "role": "general",
+    "title": "Operador do produto Conciliador de CSV (determinístico)",
+    "adapterType": "process",
+    "adapterConfig": {
+      "command": "python3",
+      "args": [
+        "reconciler.py"
+      ],
+      "cwd": "${COMPANY_HOME}/company/workers",
+      "timeoutSec": 120
+    },
+    "runtimeConfig": {
+      "heartbeat": {
+        "enabled": false,
+        "maxConcurrentRuns": 1
+      }
+    },
+    "permissions": {
+      "canCreateAgents": false,
+      "canCreateSkills": false
+    }
+  }
+}

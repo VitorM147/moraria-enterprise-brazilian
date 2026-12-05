@@ -1,0 +1,10 @@
+# Regras padrão do gitleaks + chaves dos provedores usados aqui.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "xai-api-key"
+description = "Chave de API da xAI (Grok)"
+regex = '''xai-[A-Za-z0-9]{40,}'''
+keywords = ["xai-"]
+

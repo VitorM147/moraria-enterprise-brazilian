@@ -2,7 +2,12 @@
 """Radar determinístico (sem LLM, sem chave): busca no Hacker News (API pública Algolia) posts
 dos últimos 7 dias com frases de intenção de compra. Saída: radar/out/hn-AAAA-MM-DD.json.
 É só sinal bruto: o Pesquisador precisa validar antes de virar oportunidade."""
-import datetime as dt, json, os, time, urllib.parse, urllib.request
+import datetime as dt
+import json
+import os
+import time
+import urllib.parse
+import urllib.request
 
 FRASES = ["I would pay for", "willing to pay", "looking for a tool", "is there a SaaS",
           "anyone know a service", "we pay for", "recommend a tool"]
@@ -19,5 +24,6 @@ for f in FRASES:
     time.sleep(1)  # educado com a API
 os.makedirs("radar/out", exist_ok=True)
 saida = f"radar/out/hn-{dt.date.today()}.json"
-json.dump(sorted(achados.values(), key=lambda x: x["data"], reverse=True), open(saida, "w"), ensure_ascii=False, indent=1)
+with open(saida, "w", encoding="utf-8") as f:
+    json.dump(sorted(achados.values(), key=lambda x: x["data"], reverse=True), f, ensure_ascii=False, indent=1)
 print(saida, len(achados), "sinais")
