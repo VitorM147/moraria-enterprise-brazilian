@@ -1,14 +1,85 @@
+# Roda também em repositório privado. Custo: consome a cota gratuita de minutos do plano GitHub Free.
+# Sem forma de pagamento cadastrada, ao esgotar a cota o GitHub para os jobs em vez de cobrar.
+# Para economizar: só em PR e em push para main, com cancelamento de execuções antigas do mesmo branch.
 name: ci
-on: [push, pull_request]
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
 permissions: {contents: read}
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PAPERCLIP_VERSION: "2026.1202.0"
 jobs:
   checks:
-    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: bash scripts/check-no-paid-keys.sh
-      - run: python3 -m py_compile company/workers/*.py radar/*.py scripts/bootstrap-company.py
-      - run: bash -n scripts/*.sh tests/integration/*.sh
-      - run: for f in company/agents/*.json; do python3 -m json.tool "$f" >/dev/null; done
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Sem chaves de API pagas
+        run: bash scripts/check-no-paid-keys.sh
+      - name: Sintaxe e configuração
+        run: |
+          python -m py_compile company/workers/*.py radar/*.py scripts/bootstrap-company.py tests/unit/*.py
+          bash -n scripts/*.sh tests/integration/*.sh
+          for f in company/agents/*.json; do python -m json.tool "$f" >/dev/null; done
+          python -c "import yaml,glob; [yaml.safe_load(open(f)) for f in glob.glob('governance/*.yaml')+glob.glob('.github/workflows/*.yml')]"
+      - name: Testes unitários
+        run: python -m unittest discover -s tests/unit -v
+
+  integration:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PAPERCLIP_DATA: ${{ runner.temp }}/paperclip
+      PAPERCLIP_TELEMETRY_DISABLED: "1"
+      DO_NOT_TRACK: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "24"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Instalar Paperclip (versão fixada)
+        run: npm install -g "paperclipai@${PAPERCLIP_VERSION}" && paperclipai --version
+      - name: Subir, criar a empresa e rodar a integração
+        # Tudo num passo: o servidor roda em segundo plano e precisa continuar vivo entre os comandos.
+        run: |
+          set -euo pipefail
+          setsid nohup paperclipai onboard --yes --no-install-service -d "$PAPERCLIP_DATA" > "$RUNNER_TEMP/onboard.log" 2>&1 &
+          for i in $(seq 1 90); do curl -fs http://127.0.0.1:3100/api/health >/dev/null && break; sleep 2; done
+          curl -fs http://127.0.0.1:3100/api/health >/dev/null
+          bash scripts/stop.sh
+          bash scripts/start.sh
+
+          echo "::group::Governança: sem autorização o bootstrap precisa recusar"
+          set +e; python scripts/bootstrap-company.py; code=$?; set -e
+          test "$code" = 2
+          echo "::endgroup::"
+
+          echo "::group::Bootstrap autorizado e idempotente"
+          python scripts/bootstrap-company.py --autorizacao ci-${{ github.run_id }}
+          python scripts/bootstrap-company.py
+          . ./.company.env
+          paperclipai company get "$COMPANY_ID" -d "$PAPERCLIP_DATA" --json \
+            | python -c "import json,sys; assert json.load(sys.stdin)['requireBoardApprovalForNewAgents'] is True"
+          echo "::endgroup::"
+
+          bash tests/integration/test_handoff.sh
+      - name: Logs do Paperclip (se falhar)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paperclip-logs
+          path: |
+            ${{ runner.temp }}/onboard.log
+            ${{ runner.temp }}/paperclip/logs
+            ${{ runner.temp }}/paperclip/instances/default/logs
+            ${{ runner.temp }}/paperclip/instances/default/data/run-logs
+          retention-days: 7
