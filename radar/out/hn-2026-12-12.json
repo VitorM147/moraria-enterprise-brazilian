@@ -1,0 +1,368 @@
+[
+ {
+  "frase": "we pay for",
+  "data": "2026-12-11T22:52:57Z",
+  "texto": "That&#x27;s exactly what happened to us as well. A ticket notification assigned to a single person in our org. Next thing we knew our production cassandra instances were down. Total shit show.<p>Even the ticket saying they were going to reboot our cluster had no exact timeline on when, or how long it would take to come back online. We pay for two regions and they took them both offline.",
+  "url": "https://news.ycombinator.com/item?id=50860427"
+ },
+ {
+  "frase": "we pay for",
+  "data": "2026-12-11T16:57:06Z",
+  "texto": "Are we really having this discussion? Should we pay for the hardware as well? Laptops, server time, data storage? Notebooks, pens? Software subscriptions? Chargebacks for every interdepartmental meeting for coworker time?",
+  "url": "https://news.ycombinator.com/item?id=50855729"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-11T16:34:27Z",
+  "texto": "This seems like a flawed metaphor. There are certainly products where people are willing to pay a premium price that outweighs the actual utility they&#x27;re getting for that premium. iPhones are a great example. So are luxury cars, handbags, and lots of other things.<p>But those are all <i>consumer goods</i>.<p>Most normal people won&#x27;t be paying $200&#x2F;month for access to a frontier model. Businesses will consider it, but they don&#x27;t act like a person choosing between an iPhone and an Android -- if they can reduce a bill by 90% and get 90% of the value, they&#x27;re going to do t",
+  "url": "https://news.ycombinator.com/item?id=50855365"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-11T13:31:31Z",
+  "texto": "Not exactly. Most people don&#x27;t need LLMs. All they need are targeted SLMs for the work they are doing. The real rationale behind LLMs is to 1) charge as much as possible so that 2) the frontier providers have an argument for huge compute via specialized DCs so that 3) <i>they</i> can go after AGI&#x2F;RSI all while also stating that 4) open weight models are <i>dangerous</i> and impede the market when in reality 5) most models can find many of the current exploits when unencumbered because we&#x27;re riding on decades of software (and probably hardware) tech debt.<p>So, no - these compani",
+  "url": "https://news.ycombinator.com/item?id=50852668"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-11T10:52:09Z",
+  "texto": "I don&#x27;t know how many of us exist, but I am perfectly willing to pay, and an active user of the product. I have been shrinking my dependence on google and facebook over the past two years or so, but with  20 years of use, that is a lot of accounts (400+) to migrate. I currently switched to protonmail, but will probably switch to something where I control the domain, eventually.\nFrom what I have seen so far, it appears perfectly capable of serving my doom-scrolling needs, apart from the lack of foreign individuals (but that then also leaves me without russian AI bots, so that may be an acc",
+  "url": "https://news.ycombinator.com/item?id=50851244"
+ },
+ {
+  "frase": "we pay for",
+  "data": "2026-12-11T05:09:13Z",
+  "texto": "Where there is a difference between what is right and what is legal, we as a society need to choose what is right. Being locked out of being to enjoy the content we pay for on the devices of our choosing is wrong, and so is suffering within those constraints when alternatives are available.",
+  "url": "https://news.ycombinator.com/item?id=50848864"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-10T21:46:35Z",
+  "texto": "If you want software developers to take responsibility then simply write the contracts requiring them to accept liability for any outages or security vulnerabilities. You might have to pay them extra to be willing to take on that risk. Or if you&#x27;re not willing to pay then no one cares about your empty complaints. There&#x27;s no free lunch.",
+  "url": "https://news.ycombinator.com/item?id=50845089"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-10T21:16:04Z",
+  "texto": "Nah. Customers are welcome to impose higher requirements on their software vendors for code quality or reliability or security or whatever. There might be a lack of options in some consumer markets due to vendor consolidation and lack of customer negotiating power, but those obstacles don&#x27;t apply in the enterprise software market. The reality is that most customers don&#x27;t care, or at least don&#x27;t care enough to be willing to pay more. People just like to whine and act morally superior. It&#x27;s always someone else&#x27;s fault.",
+  "url": "https://news.ycombinator.com/item?id=50844616"
+ },
+ {
+  "frase": "we pay for",
+  "data": "2026-12-10T20:43:54Z",
+  "texto": "When we built our house in Switzerland I also dreamed about some good looking features. But the land price is so high it forced us to build the “uglier” version.<p>Why spend more on architecture than needed, who pays for it? How did we pay for it in the past? Was it cheap labor, poor people dying building for the rich? I always wanted to know.",
+  "url": "https://news.ycombinator.com/item?id=50844127"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-10T18:29:51Z",
+  "texto": "My experience of small claims court turned into a whole (state) constitutional thing. I went there as my minor stepdaughter was sued in small claims court after our insurance denied liability over a collision she was involved in. (He said, she said, our insurance said &quot;you can&#x27;t demonstrate she was liable&quot;.)<p>Get to court and the judge points out to the plaintiffs that you cannot sue a minor in small claims court because they don&#x27;t have the authority to enter into agreements on their own behalf. And if you want to sue a minor, you have to either do so in regular court (pre",
+  "url": "https://news.ycombinator.com/item?id=50842094"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-10T18:17:26Z",
+  "texto": "I would argue the exact opposite. Regardless of merit, when everyone is using AI while at the same time a decent chunk of the population absolutely <i>hates</i> AI, then being non-AI becomes a unique selling point.<p>It&#x27;s the same with non-GMO food, or PFAS-free raincoats, or body wash without microplastics, or gadgets without mandatory cloud tie-in, or televisions which don&#x27;t spy on you, or USA-boycot-resistant SaaS products, or...<p>If people are willing to pay a premium for it, <i>why not let them?</i>",
+  "url": "https://news.ycombinator.com/item?id=50841892"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-10T15:28:12Z",
+  "texto": "The issue is that people are willing to pay much more than 1,99€",
+  "url": "https://news.ycombinator.com/item?id=50839497"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-10T15:24:52Z",
+  "texto": "Hackers had to grow the f* up and face reality.<p>Now, I&#x27;m a hacker at heart and ripping apart electronic devices and violating any number of laws is just a Tuesday for me. But I&#x27;m also realistic about it, if some version of law enforcement catches me I&#x27;m not crying into my sleeve going &quot;But I was <i>beyond</i> law enforcement, how did this happen!&quot;.<p>Hackers have a very libertarian bent to them which isn&#x27;t a bad thing, but it does cause them to forget social structures exist. And there are good and bad social structures. If you start pissing in the supply of gra",
+  "url": "https://news.ycombinator.com/item?id=50839451"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-10T12:14:21Z",
+  "texto": "Same problem in the US, we’re out of network for our NFL team and I have to jump through hoops to stream half the season, when I’d be willing to pay an embarrassing amount to just subscribe to my team for the year.",
+  "url": "https://news.ycombinator.com/item?id=50837138"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-10T11:35:18Z",
+  "texto": "I have had a couple friends ask me to install GrapheneOS on their phones, and a couple strangers asked to pay me for doing so. Back in the early 2010s I built and sold linux netbooks to lawyers wanting to explore tools like Tor, Backtrack and Truecrypt. And over the years I have &quot;sold&quot; more than a few truecrypt&#x2F;veracrypt-configured external drives, again to lawyer types that want bulletproof encryption. Today I am working on a portable device for sharing media files over wifi. I generally charged cost+30, which everyone has been willing to pay. There will always be a niche marke",
+  "url": "https://news.ycombinator.com/item?id=50836796"
+ },
+ {
+  "frase": "we pay for",
+  "data": "2026-12-10T10:23:28Z",
+  "texto": "&gt;&gt; Whatever these people mean by “intelligence explosion,” I don’t think they’re going to be even remotely correct about its consequences.<p>Just replace &quot;intelligence explosion&quot;, &quot;SAR is coming in 2027&quot; and what else with &quot;Jesus is coming&quot; and you&#x27;ll be spot on in recognizing what these statements are, fucking fanatics and crooks!<p>And you can always skip the article and jump to the conclusion: if Jesus comes, we&#x27;re all either gonna be saved or fucked. Likely fucked, unless we pay for indulgences from the priests.<p>Fucking assholes! <a href=\"htt",
+  "url": "https://news.ycombinator.com/item?id=50836137"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-10T10:09:53Z",
+  "texto": "I believe a big thing about creating and publishing content frequently is a low friction to do it. Ideally, you want to just create content and hit a button and have it live in a way that matches how it looked like when you created it. And do it on the go and from any device you like. I think that&#x27;s something people are willing to pay for.<p>That&#x27;s why I love Obsidian Publish: I write in Obsidian anyway, and Publish makes it literally just a button away to have a new note live on a custom domain, and it looks exactly like it did on my end. Before that, I used Quartz and git to genera",
+  "url": "https://news.ycombinator.com/item?id=50836015"
+ },
+ {
+  "frase": "I would pay for",
+  "data": "2026-12-10T10:00:26Z",
+  "texto": "I&#x27;m an engineer building most of my tools. I would pay for this to have a stable system where I don&#x27;t have to pay the cognitive load of building, to use it.<p>Also, I hate WP with a passion. Today I self host Ghost. It&#x27;s good, I have no problems there. But If you build something in Go, I&#x27;m always biased to at least look at it.<p>I was never in the static page camp, with Hugo and friends. If you build a blog for anyone that is not an engineer, they will have a hard time understanding why they can&#x27;t just type and click publish. Why on earth are we requiring git workflows",
+  "url": "https://news.ycombinator.com/item?id=50835940"
+ },
+ {
+  "frase": "looking for a tool",
+  "data": "2026-12-10T05:10:17Z",
+  "texto": "- (maybe a novice question) — but why should I be using this over something like composio? I am really looking for a tool to handle emails and help me send them with ease. the claude connector works but it is limited to a single acc atm.",
+  "url": "https://news.ycombinator.com/item?id=50833784"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-10T02:43:22Z",
+  "texto": "With absolutely no copyright, especially in the age of LLMs, it&#x27;d be quite easy for the biggest players to create literally indistinguishable clones of anything and everything that they perceived as a viable competitor. With a relatively short time-frame (I&#x27;m more of the mind of 20 years) you give those competitors enough time to establish themselves such that the clones could not be reasonably mistaken for the original.<p>For people like musicians or artists, this is all even more true when their work could be endlessly replicated. They could <i>probably</i> still find a living for ",
+  "url": "https://news.ycombinator.com/item?id=50832775"
+ },
+ {
+  "frase": "we pay for",
+  "data": "2026-12-09T23:05:42Z",
+  "texto": "But lets not forget that the product is useful for the masses, this is why we pay for it.",
+  "url": "https://news.ycombinator.com/item?id=50830515"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-09T21:42:29Z",
+  "texto": "&gt;Heroin is also a product certain people and are willing to pay for.<p>Criminalizing which was a mistake that made things worse in the long run.",
+  "url": "https://news.ycombinator.com/item?id=50829328"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-09T21:23:59Z",
+  "texto": "I&#x27;ve been searching for an epub reader app that didn&#x27;t suck. For years. I&#x27;m willing to pay (and I even found one and paid for it, only for it to be delisted and stranded on a phone I upgraded from).<p>Been working on building my own this last week. Not only does it to pdf, cbz, and epub... but I&#x27;ve implemented some experimental CSS that Webkit doesn&#x27;t to better support a few books that don&#x27;t look as good as their print versions. Also panel-by-panel support for comics, javascript and correct linear=&quot;no&quot; for CYOA and Fighting Fantasy books. Finishing up so",
+  "url": "https://news.ycombinator.com/item?id=50829084"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-09T21:19:47Z",
+  "texto": "&gt; Sex work is ultimately a service which produces value.<p>Heroin is also a product certain people and are willing to pay for.<p>As for the relation between &quot;sex work&quot; and sex, ironically as sex work loses its taboo status the amount of non-paid sex people have with other people seems to be rapidly declining.<p>So it&#x27;s not clear that sex work is a net positive for overall sexual satisfaction.",
+  "url": "https://news.ycombinator.com/item?id=50829026"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-09T18:02:16Z",
+  "texto": "I prefer the capability now to six months ago, but yeah, I&#x27;ve been saying &quot;I&#x27;d be very happy with the current status quo!&quot; for well over six months. And I still think I would have been.<p>I agree that all indications are that it is inflecting toward acceleration rather than plateau at the moment, but I continue to think it&#x27;s a mistake to project out current trends into the future, with high confidence. I think there are some reasons to think things (I think entirely externally to the technology itself) might start pushing back on that in the near future. I think there ",
+  "url": "https://news.ycombinator.com/item?id=50826076"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-09T16:39:31Z",
+  "texto": "I&#x27;m of a similar age as you.  Much of my 30s was spent deconstructing my identity and then putting it back together.  At 31 I was much the same as you, safe in my identity of being &quot;smart&quot; and &quot;good with computers&quot;.  At 39 I was wrapping up a failed startup and taking another corporate job so I could get a mortgage and afford a house.  In between was a lot of personal growth that didn&#x27;t really feel like personal growth at the time.<p>It&#x27;s hard.  I&#x27;d highly recommend getting a therapist to help you through it, because your natural inclination will be to s",
+  "url": "https://news.ycombinator.com/item?id=50824873"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-09T16:35:37Z",
+  "texto": "&gt; What&#x27;s the point of me being able to create amazing software solutions, solve problems if no one wants it<p>Seems you&#x27;re &quot;solving&quot; problems nobody has.  How &#x27;bout not simply implement what happens to pop into your head, but solve problems people have?  Then they ought to be interested and perhaps even willing to pay for the solution.",
+  "url": "https://news.ycombinator.com/item?id=50824815"
+ },
+ {
+  "frase": "we pay for",
+  "data": "2026-12-09T16:33:24Z",
+  "texto": "Every time I hear someone say &quot;yeah but xyz used to be so much more expensive&quot;, I think &quot;wow think about how much less garbage there&#x27;d be if people properly valued their belongings!&quot;<p>If textiles were still expensive, I bet there&#x27;d be far fewer burrito print plastic throw blankets sitting in dumps.<p>I think about how much longer certain items could last! I think about how hobbies with items being central, would be about the application of the hobby over the collection of the hobby gear.<p>With every lowered bar for entry, there is a massive second order effect o",
+  "url": "https://news.ycombinator.com/item?id=50824779"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-09T11:37:24Z",
+  "texto": "What does &quot;formally&quot; mean. You can do deterministic inferencing if you&#x27;re willing to pay the price for enforcing fixed ordering of FP operations. Same seeds, same input, same parameters = same output.<p>In contrast making a JITC deterministic is extremely difficult because it runs in parallel to the code being compiled, and so can be easily affected by minor differences in profiles or timing.<p>If you mean a JITC is just ordinary if&#x2F;then&#x2F;else type logic, well, I hate to break it but state of the art JITCs include machine learning components as well. So ....",
+  "url": "https://news.ycombinator.com/item?id=50821372"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-09T04:05:23Z",
+  "texto": "Essentially all fiat currency is fungible until it isn&#x27;t...  then its true value is only what people are willing to pay for it as a unit of trade.<p>Every conversation about the price of BTC&#x2F;USD highlights the core issue of relative value.<p>What makes digital coins popular is illicit or illegal trade, money laundering, and legal structuring to get around anti-ponzi-scheme laws.<p>BTC volatility did change some peoples lives for the better, but also helped scam a lot folks as well.  Casino culture is strangely irrational. =3",
+  "url": "https://news.ycombinator.com/item?id=50818265"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-09T02:24:46Z",
+  "texto": "If something is priced  $100 it&#x27;s only worth $100 if someone is actually willing to buy it from you. And to a buyer, it&#x27;s only worth as much as they could sell it for.\nI luckily talked my son out of collecting Pokemon cards because I think the time and money could be spent much more productively on other things he enjoys and can learn from.\nHe had a card that was supposedly worth $14–$16, so I encouraged him to try selling it. We went to a Pokemon trading store and he couldn&#x27;t sell it for $14, $10, not even $5. Someone eventually offered him $2, but he decided to keep it.\nI thin",
+  "url": "https://news.ycombinator.com/item?id=50817602"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-08T21:53:14Z",
+  "texto": "Subscription costs will need to double without losing any subscriber numbers before they&#x27;re realistically more profitable than ads.<p>There&#x27;s a lot of money in ads, and from my experience working in streaming, barely anyone willing to pay more in subscription cost than ad revenue.<p>Remember the old cost of cable TV? That&#x27;s the price to create content, and content has only gotten more expensive to produce, and distribution over the internet has higher overhead than distribution over cable.",
+  "url": "https://news.ycombinator.com/item?id=50815182"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-08T20:26:52Z",
+  "texto": "How much does Jensen really need Chinese revenue? We can&#x27;t pretend that if the China market goes to 0 there will be GPUs lying fallow in some warehouse. I mean, entire nation states are jostling to get their hands on these things.<p>Note, Jensen claims that it already has dropped to 0: <a href=\"https:&#x2F;&#x2F;fortune.com&#x2F;2025&#x2F;10&#x2F;19&#x2F;jensen-huang-nvidia-china-market-share-ai-chips-trump-trade-war&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;fortune.com&#x2F;2025&#x2F;10&#x2F;19&#x2F;jensen-huang-nvidia-china-mar...</a> -- and that was <i>before</i> multiple blockbuster qua",
+  "url": "https://news.ycombinator.com/item?id=50814079"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-08T19:47:44Z",
+  "texto": "Treat the requirement as an XY problem. They’re asking for everything to be deployed within an hour of a report. That’s not what you need. What you need is to be able to push a critical patch in an hour. Which is then a question of how long it takes you to publish a PR, run the full CI tree, and deploy all the affected software.<p>That itself is a lot of work, but it also clears a great deal of tech debt. If the board or at least a VP is willing to pay for that much tech debt work, you take that money and you <i>run</i>.",
+  "url": "https://news.ycombinator.com/item?id=50813529"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-08T17:26:28Z",
+  "texto": "Never said anything about it making financial sense. Just what I would be willing to pay as a consumer.",
+  "url": "https://news.ycombinator.com/item?id=50811332"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-08T17:03:12Z",
+  "texto": "Call a therapist as soon as possible.<p>If you have a person close to you or a loved one, call them\nright now and say this to they&#x2F;them, verbatim: &quot;I&#x27;m in a crisis, I need help.&quot;<p>Do not be ashamed, this is more common than you think, and right now, your life is more important than &quot;saving face&quot;. Even if you might think &quot;it&#x27;s not that serious&quot;, YOUR mental health matters.<p>Send me your contact details (I might live close to you) and I&#x27;ll be there right away or send some professional help around your area.<p>To the community: we have lost too ",
+  "url": "https://news.ycombinator.com/item?id=50810955"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-08T16:01:05Z",
+  "texto": "I&#x27;ve gone on a journey with this one:<p>First, I was like, wow that makes no fucking sense and will never happen, Elon being fantasy-brained again (like with the Mars nonsense, or &quot;hyper-loop&quot;, or, or, or).<p>Then I started thinking about when it <i>might</i> make sense to want:<p>1) Low-latency anywhere in the world.<p>2) Weak compute, so only able to serve a very-few sessions at a time (commercial-scale computing in space <i>continues</i> to make no fucking sense and probably never will, so this is the best you&#x27;d get)<p>3) Lowish bandwidth (maybe, this isn&#x27;t a given ",
+  "url": "https://news.ycombinator.com/item?id=50810046"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-08T13:18:07Z",
+  "texto": "Poop scooping is a saturated market where I live, only so many people are willing to pay for the service. I see a guy when I’m out walking in my neighborhood I’ve talked to a few times. It’s a tough business.<p>I don’t see people talk about the big picture of jobs and ai. Jobs consists of tasks. Ai is good at some tasks, but even for coders they’re not good at all tasks yet. A plumber? Ai is good at zero percent of tasks in that job.<p>The question is how quickly will ai and robots become good enough at all tasks in a particular job. Proponents say recursive self improvement will lead to rapid",
+  "url": "https://news.ycombinator.com/item?id=50807839"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-08T12:34:16Z",
+  "texto": "If the people are paying me and that is more than I’m spending on servers, do I really care?<p>I’m not trying to be snarky, but I don’t think I’ve ever thought about if my customers care about me, only that I’m providing a product that they find value in and are willing to pay me for.",
+  "url": "https://news.ycombinator.com/item?id=50807390"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-08T12:26:15Z",
+  "texto": "Some of us already paid the upfront cost back when it wasn’t insane; many people are willing to pay some money to own their compute; and, it isn’t guaranteed to stay this ridiculous forever.",
+  "url": "https://news.ycombinator.com/item?id=50807321"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-08T11:21:53Z",
+  "texto": "Perhaps, but I think the more likely answer is that SaaS has dominated our business for decades. We build the shit out of a very expensive core piece of software to appeal to a large enough target audience, hoping that the Venn diagrams of the things we&#x27;ve built and the number of people willing to pay for those things overlap enough to recoup our costs. In the process, we often build many features which are not required by most customers.<p>AI will allow us to tailor software for each specific need. This is kind of revolutionary. But you&#x27;re right: we&#x27;re going to need to get very",
+  "url": "https://news.ycombinator.com/item?id=50806861"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-08T10:56:11Z",
+  "texto": "That really depends on where you place the bar for realism and what your goal is.\nIf you just want to play a videogame, obviously you really don&#x27;t need that much realism.<p>On the other end:<p>- high-end rigs (like the one you can pay by the hour at dedicated sim-racing shops, worth 25K€) definitely feel like driving to me. I don&#x27;t know where the threshold is.<p>- even a low-end rig (I&#x27;m talking sub 1K€) is enough to learn a track you plan on driving on. When seat time is so expensive, you bet it makes sense to learn a track on a low-end rig rather than on a track car<p>Especial",
+  "url": "https://news.ycombinator.com/item?id=50806688"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-08T09:25:01Z",
+  "texto": "We seem to be living those &quot;interesting times&quot; referring to the ancient Chinese &quot;curse&quot;, &quot;may you live in interesting times&quot;.<p>AI can be seen as a &quot;great equaliser&quot; of our age -- more people can accomplish with less what only few could earlier provided they had invested, mostly in _learning_.<p>That doesn&#x27;t mean that learning is out, I think the opposite may be the case -- because people are getting used, for better and for worse, to AI solving problems for them, this _may_ create a niche for &quot;artisans&quot; or &quot;learners&quot; in a stable",
+  "url": "https://news.ycombinator.com/item?id=50806047"
+ },
+ {
+  "frase": "we pay for",
+  "data": "2026-12-08T05:03:49Z",
+  "texto": "I cry everytime my mom texts me saying her iPhone SE is telling her she&#x27;s out of storage. And she thinks I&#x27;m lying (not maliciously but as in &quot;why would apple do this&quot;) when I say the solution is to buy a new iPhone with more storage (which of course is more expensive and also bigger, because they haven&#x27;t made small iPhones for a while).<p>In order to free storage, I needed to clear out her WhatsApp. To do so safely, I had to backup WhatsApp. To do so, I needed free storage. To do this, I needed to uninstall a bunch of apps temporarily. Somehow I have no idea how to of",
+  "url": "https://news.ycombinator.com/item?id=50804480"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-07T22:36:47Z",
+  "texto": "All technical people are basically problem solvers (I mean, to some extent, anything being sold or done as a service is &quot;meeting needs&#x2F;problem solving&quot; -- I digress)<p>Not just programmers and software developers! *Everyone* in their respective industries will have to move to the next abstraction that AI doesn&#x27;t completely resolve (or at least find folks who don&#x27;t find AI solutions appealing and are willing to pay for that, but it will be a shrinking pool)<p>Maybe I can be an Anglican priest?",
+  "url": "https://news.ycombinator.com/item?id=50801683"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-07T21:32:31Z",
+  "texto": "You could flip this question and ask &quot;who am I willing to pay today and probably years from now?&quot; It gets depressing though when all your physical products are made in China and you can easily imagine your life without most of the services you&#x27;re consuming. There&#x27;s a reason why trades get all the hype. They&#x27;re one of the few services people truly can&#x27;t do without and can&#x27;t import from overseas.",
+  "url": "https://news.ycombinator.com/item?id=50800935"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-07T19:08:10Z",
+  "texto": "Pricing is tough. These days I look at what a person is willing to pay to not deal with it themselves. Even though there is deep subject matter expertise involved, I have an API and MCP server. Any sufficiently motivated user will just build their own copy and, just like in the article, their scale is N=1 so it will work fine for them.<p>These margins are brutal in comparison to what the industry is used to.<p>My personal moat or at least value proposition is availability and ability to explain and remediate quickly. I find these days it is all about being in the moment and reacting as fast as",
+  "url": "https://news.ycombinator.com/item?id=50799109"
+ },
+ {
+  "frase": "we pay for",
+  "data": "2026-12-07T17:38:46Z",
+  "texto": "&lt;rant&gt;I really dislike the Admiral ad blocker removal UX. &lt;\\rant&gt;<p>Small acts of kindness have become quite rare. Our family is experimenting with one idea of kindness. Each time we dine out together, we pay for someone else’s meal, anonymously, that is also dining in. It’s a variant of paying for the person behind you in line … and mostly a larger bill.<p>It’s such little sacrifice. If we can afford to dine out, surely we can afford to pay for someone else. If we can’t, we can dine out half as much in order to do so.<p>I needed to relearn kindness through action. And I hope my ki",
+  "url": "https://news.ycombinator.com/item?id=50797991"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-07T14:38:09Z",
+  "texto": "The main sticking point seems to have been SpaceX shareholders weren&#x27;t willing to pay a big enough premium for Tesla shares.",
+  "url": "https://news.ycombinator.com/item?id=50795746"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-07T02:28:41Z",
+  "texto": "You would at least concede that your $200&#x2F;mo subscription is subsidized right? That AI companies are going to need to turn that into a profitable revenue stream at some point. Raising prices, ads, etc.<p>In addition, you are beholden to the choices that they make with their models that they are allowing you to use. If tomorrow they decide no more 24&#x2F;7 batch work loads at $200&#x2F;mo. What is your plan? If they decide that they want to own or outcompete you in the domain in which you work, what are you going to do?<p>It seems obvious that the subsidized cost model is going to end. An",
+  "url": "https://news.ycombinator.com/item?id=50790277"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-06T19:03:21Z",
+  "texto": "We really do seem to live in two different worlds. In my local market they are going for around 600 to 900 a pop depending on the variant. It&#x27;s a small isolated market where people don&#x27;t usually buy online (shipping out is very expensive).<p>I&#x27;m glad you can take AISP availability for granted, I truly am, but for most of human pipulation, this is not the case. For how important AI is becoming, most who can will be willing to pay to avoid this risk.",
+  "url": "https://news.ycombinator.com/item?id=50786557"
+ },
+ {
+  "frase": "we pay for",
+  "data": "2026-12-06T19:01:06Z",
+  "texto": "The &quot;haven&#x27;t kept up&quot; is how we pay for the deficit. Inflation is popular with the government as it is a tax that wasn&#x27;t voted for, and can be blamed as &quot;Putin&#x27;s price hike&quot;, &quot;profiteers&quot;, Covid, etc.",
+  "url": "https://news.ycombinator.com/item?id=50786537"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-06T06:52:02Z",
+  "texto": "Training junior researchers is a job responsibility of a professor, assuming that someone is willing to pay for that. But the problem is that universities have very little money they can use freely. Almost everything is earmarked for a particular purpose. It doesn&#x27;t matter that the university gets millions of dollars from the government, if there is no legal way to use the money to pay for your PhD.<p>The full cost of a PhD student is around $100k&#x2F;year, including tuition, stipend, healthcare, and some minimal research expenses. If you assume that the supervisor spends 100 hours&#x2F;",
+  "url": "https://news.ycombinator.com/item?id=50781620"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-05T21:45:26Z",
+  "texto": "&gt; how do you assess how many bits are likely to be enough?<p>History.  Big breakthroughs are less common than little ones.  Until an AI proves P!=NP there is always the possibility that there are no hard problems and truly secure crypto is not actually possible in this universe.  You can only play the hand you&#x27;re dealt.<p>You also have to look at your risk posture, your threat models, and how much you&#x27;re willing to pay, both in terms of day-to-day operational costs, and in terms of time and headaches when the next Big News drops.",
+  "url": "https://news.ycombinator.com/item?id=50778179"
+ },
+ {
+  "frase": "we pay for",
+  "data": "2026-12-05T21:39:21Z",
+  "texto": "<i>What value are they to J-random Hacker, blackmail?</i><p>To J. Random Hacker, none?<p>To governments, very valuable.  It doesn&#x27;t take a lot of imagination.<p>- Have your spy drop some peanut dust in the food of an enemy politician with a peanut allergy.<p>- &quot;Hey, soldier. Hide this little box on your military base and we&#x27;ll pay for your wife&#x27;s cancer treatment.&quot;",
+  "url": "https://news.ycombinator.com/item?id=50778127"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-05T19:30:36Z",
+  "texto": "Hmm, I feel like the two extremes overstate the space a bit though.<p>There&#x27;s a middle ground of things that people are willing to pay for out of convenience - filing people&#x27;s taxes, say - even if it&#x27;s a solved problem.<p>That is, if you said &quot;anyone can run OOTB Astra or Fable themselves and get a &#x27;perfect&#x27; answer with a good prompt&quot;, there would still be a subset of people who&#x27;d prefer pay you £100 to do that for them than get a Pro plan themselves and tinker with it",
+  "url": "https://news.ycombinator.com/item?id=50776985"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-05T15:13:40Z",
+  "texto": "You may as well stop using HN. There are complains about bots, newly created accounts, astroturfing on pretty much every popular threads on HN.<p>Do you think people are willing to pay 100K for attention on X just to get bots to read? From TFA:<p><i>Technical creators on X charge $40 to $50 per thousand views: $250 to $5,000 per post for 10K to 50K followers, $500 to $5,000+ for 50K to 250K, and $2,000 to $10,000+ above 250K.</i>",
+  "url": "https://news.ycombinator.com/item?id=50774327"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-05T13:30:52Z",
+  "texto": "&quot;Real thoughts on products, by real experts&quot; are all over the place. Centralizing those thoughts for you to consume takes work. Who will do that work, and for what incentive? Are you willing to pay for access to such a resource?<p>To be perfectly honest I&#x27;m not, even though I think I would find such a thing valuable if it existed and I was given access to it.<p>As long as I am unwilling to be the paying customer, I must settle for being the paid-for product.<p>(Note that neither of us are paying for HN.)",
+  "url": "https://news.ycombinator.com/item?id=50773321"
+ },
+ {
+  "frase": "we pay for",
+  "data": "2026-12-05T12:33:08Z",
+  "texto": "&gt; I hate to bring this up but in the context of videos served to your TV via services, is it really moral to block ads on said services?<p>Seems a weird hill to want to die on, on but I&#x27;ll bite.<p>Morality is evidently a function of the choices one has. In a world where pretty much <i>everything</i> is ad-driven (even for services we pay for!), and there is a total dearth of real ad-free options because they can&#x27;t compete, what choices are there exactly?<p>Ads and tracking are an inherently exploitative operation, which none of us are able to fully escape, from accessing our banks",
+  "url": "https://news.ycombinator.com/item?id=50772860"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-05T08:29:18Z",
+  "texto": "Although your comment is a snide comment, I too feel that the question is poorly phrased:<p>&gt; My point is, is it an opportunity to learn a skill, offer it to individuals and make money?<p>The answer is obviously yes, you can make money peddling the most basic shit. It  rarely has to do with super great expertise. Software developers (myself included) sometimes have this weird preconception that they have to be the greatest algorithmic slinging mastermind to provide a service to the world that people are willing to pay for.",
+  "url": "https://news.ycombinator.com/item?id=50771459"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-05T05:14:11Z",
+  "texto": "I wonder how much of the failure comes from customer acquisition than building product development. Building a product now is increasingly easy but finding people willing to pay is a completely different challenge",
+  "url": "https://news.ycombinator.com/item?id=50770525"
+ }
+]
