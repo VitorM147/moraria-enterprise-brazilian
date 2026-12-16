@@ -1,6 +1,24 @@
 [
  {
   "frase": "willing to pay",
+  "data": "2026-12-16T16:55:29Z",
+  "texto": "The holy grail would be provably secure cryptography rather than &quot;not provably broken yet&quot; algorithms. I&#x27;d be willing to pay a pretty large complexity hit if AI managed to pull that off.",
+  "url": "https://news.ycombinator.com/item?id=50922282"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-16T15:09:11Z",
+  "texto": "I don&#x27;t think so. There is a whole marketing department at any one of these AI companies that is estimating the price per token.<p>Tokens are not a fixed measure. If 1 token gets you more result, people will be willing to pay more per token and therefore the price per token can be increased. The value is work done, the tokenization is just the current way of accounting and billing. Token inflation or deflation is both possible.",
+  "url": "https://news.ycombinator.com/item?id=50920782"
+ },
+ {
+  "frase": "willing to pay",
+  "data": "2026-12-16T11:22:59Z",
+  "texto": "You&#x27;ll get rid of the app when a majority of consumers are willing to pay the additional amount of money that the manufacturer gets from selling your personal data. Which is to say, you&#x27;ll be entering those SMS codes for some time.",
+  "url": "https://news.ycombinator.com/item?id=50917962"
+ },
+ {
+  "frase": "willing to pay",
   "data": "2026-12-16T02:24:13Z",
   "texto": "You can&#x27;t compete on volume or velocity, perhaps.  But not everyone is looking for those things. I know there are a lot of people here who adore LLMs and what they&#x27;ve done to software development - but there&#x27;s an every growing number of people willing to pay a premium for something explicitly human now.<p>I&#x27;m not saying all LLM code is slop, and I&#x27;m not saying it&#x27;s useless - but I am saying it encourages habits that produce results that a lot of people don&#x27;t care for.<p>I can&#x27;t compete with Taco Bell on speed or price, but I can make a better taco.  Some",
   "url": "https://news.ycombinator.com/item?id=50913984"
@@ -274,35 +292,5 @@
   "data": "2026-12-09T21:19:47Z",
   "texto": "&gt; Sex work is ultimately a service which produces value.<p>Heroin is also a product certain people and are willing to pay for.<p>As for the relation between &quot;sex work&quot; and sex, ironically as sex work loses its taboo status the amount of non-paid sex people have with other people seems to be rapidly declining.<p>So it&#x27;s not clear that sex work is a net positive for overall sexual satisfaction.",
   "url": "https://news.ycombinator.com/item?id=50829026"
- },
- {
-  "frase": "willing to pay",
-  "data": "2026-12-09T18:02:16Z",
-  "texto": "I prefer the capability now to six months ago, but yeah, I&#x27;ve been saying &quot;I&#x27;d be very happy with the current status quo!&quot; for well over six months. And I still think I would have been.<p>I agree that all indications are that it is inflecting toward acceleration rather than plateau at the moment, but I continue to think it&#x27;s a mistake to project out current trends into the future, with high confidence. I think there are some reasons to think things (I think entirely externally to the technology itself) might start pushing back on that in the near future. I think there ",
-  "url": "https://news.ycombinator.com/item?id=50826076"
- },
- {
-  "frase": "willing to pay",
-  "data": "2026-12-09T16:39:31Z",
-  "texto": "I&#x27;m of a similar age as you.  Much of my 30s was spent deconstructing my identity and then putting it back together.  At 31 I was much the same as you, safe in my identity of being &quot;smart&quot; and &quot;good with computers&quot;.  At 39 I was wrapping up a failed startup and taking another corporate job so I could get a mortgage and afford a house.  In between was a lot of personal growth that didn&#x27;t really feel like personal growth at the time.<p>It&#x27;s hard.  I&#x27;d highly recommend getting a therapist to help you through it, because your natural inclination will be to s",
-  "url": "https://news.ycombinator.com/item?id=50824873"
- },
- {
-  "frase": "willing to pay",
-  "data": "2026-12-09T16:35:37Z",
-  "texto": "&gt; What&#x27;s the point of me being able to create amazing software solutions, solve problems if no one wants it<p>Seems you&#x27;re &quot;solving&quot; problems nobody has.  How &#x27;bout not simply implement what happens to pop into your head, but solve problems people have?  Then they ought to be interested and perhaps even willing to pay for the solution.",
-  "url": "https://news.ycombinator.com/item?id=50824815"
- },
- {
-  "frase": "we pay for",
-  "data": "2026-12-09T16:33:24Z",
-  "texto": "Every time I hear someone say &quot;yeah but xyz used to be so much more expensive&quot;, I think &quot;wow think about how much less garbage there&#x27;d be if people properly valued their belongings!&quot;<p>If textiles were still expensive, I bet there&#x27;d be far fewer burrito print plastic throw blankets sitting in dumps.<p>I think about how much longer certain items could last! I think about how hobbies with items being central, would be about the application of the hobby over the collection of the hobby gear.<p>With every lowered bar for entry, there is a massive second order effect o",
-  "url": "https://news.ycombinator.com/item?id=50824779"
- },
- {
-  "frase": "willing to pay",
-  "data": "2026-12-09T11:37:24Z",
-  "texto": "What does &quot;formally&quot; mean. You can do deterministic inferencing if you&#x27;re willing to pay the price for enforcing fixed ordering of FP operations. Same seeds, same input, same parameters = same output.<p>In contrast making a JITC deterministic is extremely difficult because it runs in parallel to the code being compiled, and so can be easily affected by minor differences in profiles or timing.<p>If you mean a JITC is just ordinary if&#x2F;then&#x2F;else type logic, well, I hate to break it but state of the art JITCs include machine learning components as well. So ....",
-  "url": "https://news.ycombinator.com/item?id=50821372"
  }
 ]
